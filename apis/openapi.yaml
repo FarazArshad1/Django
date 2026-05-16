@@ -1,0 +1,220 @@
+openapi: 3.1.0
+info:
+  title: Blog API
+  version: 1.0.0
+  description: |
+    REST API for managing and reading blog posts.
+
+    ## Getting started
+
+    All endpoints return JSON. Published posts are exposed through the public API;
+    draft posts are excluded from list and detail responses unless noted otherwise.
+  contact:
+    name: API Support
+    email: support@example.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  x-logo:
+    url: https://redocly.github.io/redoc/logo.png
+    altText: Blog API
+
+servers:
+  - url: http://127.0.0.1:8000
+    description: Local development
+
+tags:
+  - name: Posts
+    description: |
+      Blog posts represent articles with a title, slug, body, status, and publish date.
+
+      **Operations**
+
+      | Method | Description |
+      |--------|-------------|
+      | GET | Retrieve a list of posts |
+      | GET | Retrieve a single post by ID |
+
+paths:
+  /blog/:
+    get:
+      operationId: listPosts
+      tags: [Posts]
+      summary: Retrieve a list of posts
+      description: |
+        Returns all blog posts in the database as a JSON array wrapped in a `posts` key.
+
+        Only published posts should be returned in production configurations; the current
+        implementation returns every post for learning purposes.
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostListResponse"
+              examples:
+                default:
+                  summary: List of posts
+                  value:
+                    posts:
+                      - title: First post
+                        slug: first-post
+                        body: Hello, world.
+                        status: PB
+                        publish: "2026-05-01T12:00:00Z"
+                      - title: Second post
+                        slug: second-post
+                        body: Another article.
+                        status: PB
+                        publish: "2026-05-10T09:30:00Z"
+        "500":
+          $ref: "#/components/responses/ServerError"
+      x-codeSamples:
+        - lang: curl
+          source: |
+            curl -X GET "http://127.0.0.1:8000/blog/" \
+              -H "Accept: application/json" \
+              -H "X-API-Key: YOUR_API_KEY"
+        - lang: JavaScript
+          source: |
+            const response = await fetch("http://127.0.0.1:8000/blog/", {
+              headers: { Accept: "application/json", "X-API-Key": "YOUR_API_KEY" },
+            });
+            const data = await response.json();
+            console.log(data.posts);
+        - lang: Python
+          source: |
+            import requests
+
+            response = requests.get(
+                "http://127.0.0.1:8000/blog/",
+                headers={"Accept": "application/json", "X-API-Key": "YOUR_API_KEY"},
+            )
+            print(response.json()["posts"])
+
+  /blog/{id}/:
+    get:
+      operationId: getPost
+      tags: [Posts]
+      summary: Retrieve a post by ID
+      description: |
+        Returns a single published post by numeric ID.
+
+        Returns **404** if the post does not exist or is not published.
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Unique numeric identifier of the post.
+          schema:
+            type: integer
+            minimum: 1
+            example: 1
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+              examples:
+                default:
+                  summary: Single post
+                  value:
+                    title: First post
+                    slug: first-post
+                    body: Hello, world.
+                    status: PB
+                    publish: "2026-05-01T12:00:00Z"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+      x-codeSamples:
+        - lang: curl
+          source: |
+            curl -X GET "http://127.0.0.1:8000/blog/1/" \
+              -H "Accept: application/json" \
+              -H "X-API-Key: YOUR_API_KEY"
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key passed in the `X-API-Key` header.
+
+  schemas:
+    Post:
+      type: object
+      required:
+        - title
+        - slug
+        - body
+        - status
+        - publish
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Human-readable title of the post.
+          example: Museum opening night
+        slug:
+          type: string
+          maxLength: 200
+          description: URL-safe unique identifier.
+          example: museum-opening-night
+        body:
+          type: string
+          description: Full article content (Markdown or plain text).
+        status:
+          type: string
+          description: Publication status code.
+          enum: [DF, PB]
+          x-enumDescriptions:
+            DF: Draft
+            PB: Published
+          example: PB
+        publish:
+          type: string
+          format: date-time
+          description: Scheduled or actual publish timestamp (ISO 8601).
+
+    PostListResponse:
+      type: object
+      required: [posts]
+      properties:
+        posts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Post"
+
+    Error:
+      type: object
+      properties:
+        detail:
+          type: string
+          description: Human-readable error message.
+
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        text/plain:
+          schema:
+            type: string
+          example: Post not found
+    ServerError:
+      description: Internal server error
+      content:
+        text/plain:
+          schema:
+            type: string
+          example: An error occurred

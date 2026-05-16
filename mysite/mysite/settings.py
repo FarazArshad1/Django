@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "blog",
+    "apidocs",
 ]
 
 MIDDLEWARE = [
@@ -116,3 +117,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "apidocs" / "static",
+]
+
+# Redocly Realm preview (Reunite-style UI). Run: npm run preview
+REALM_DOCS_URL = "http://127.0.0.1:4000/"

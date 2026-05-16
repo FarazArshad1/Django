@@ -1,0 +1,22 @@
+- page: index.md
+  label: Get started
+- page: content/introduction.md
+  label: Introduction
+- page: content/api-overview.md
+  label: API Overview
+- page: content/authentication.md
+  label: Authentication
+- page: content/rate-limits.md
+  label: Rate Limits
+- page: content/usage-policies.md
+  label: Usage Policies
+- page: content/error-handling.md
+  label: Error Handling
+- page: content/data-model.md
+  label: Data Model
+- page: content/versioning.md
+  label: Versioning
+- page: content/use-cases.md
+  label: Use Cases & Examples
+- group: APIs
+  page: apis/openapi.yaml

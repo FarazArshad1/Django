@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf8" />
+  <title>Blog API</title>
+  <!-- needed for adaptive design -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+    }
+  </style>
+  <script src="https://cdn.redocly.com/redoc/v2.5.0/bundles/redoc.standalone.js"></script><style data-styled="true" data-styled-version="6.3.9">.iPOPQs{width:calc(100% - 42%);padding:0 40px;}/*!sc*/
+@media print,screen and (max-width: 75rem){.iPOPQs{width:100%;padding:40px 40px;}}/*!sc*/
+.jPAUrk{width:calc(100% - 42%);padding:0 40px;}/*!sc*/
+@media print,screen and (max-width: 75rem){.jPAUrk{width:100%;padding:0px 40px;}}/*!sc*/
+data-styled.g4[id="sc-hLseeT"]{content:"iPOPQs,jPAUrk,"}/*!sc*/
+.eTiIZG{padding:40px 0;}/*!sc*/
+.eTiIZG:last-child{min-height:calc(100vh + 1px);}/*!sc*/
+.eTiIZG>.eTiIZG:last-child{min-height:initial;}/*!sc*/
+@media print,screen and (max-width: 75rem){.eTiIZG{padding:0;}}/*!sc*/
+.iUTsUN{padding:40px 0;position:relative;}/*!sc*/
+.iUTsUN:last-child{min-height:calc(100vh + 1px);}/*!sc*/
+.iUTsUN>.iUTsUN:last-child{min-height:initial;}/*!sc*/
+@media print,screen and (max-width: 75rem){.iUTsUN{padding:0;}}/*!sc*/
+.iUTsUN:not(:last-of-type):after{position:absolute;bottom:0;width:100%;display:block;content:'';border-bottom:1px solid rgba(0, 0, 0, 0.2);}/*!sc*/
+data-styled.g5[id="sc-eDDNvO"]{content:"eTiIZG,iUTsUN,"}/*!sc*/
+.hkYllW{width:42%;color:#f8fafc;background-color:#1e293b;padding:0 40px;}/*!sc*/
+@media print,screen and (max-width: 75rem){.hkYllW{width:100%;padding:40px 40px;}}/*!sc*/
+data-styled.g6[id="sc-jTrPJt"]{content:"hkYllW,"}/*!sc*/
+.eGDAHi{background-color:#1e293b;}/*!sc*/
+data-styled.g7[id="sc-gLDzao"]{content:"eGDAHi,"}/*!sc*/
+.cmAaWK{display:flex;width:100%;padding:0;}/*!sc*/
+@media print,screen and (max-width: 75rem){.cmAaWK{flex-direction:column;}}/*!sc*/
+data-styled.g8[id="sc-iAEyYj"]{content:"cmAaWK,"}/*!sc*/
+.FPlAr{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.85714em;line-height:1.6em;color:#333333;}/*!sc*/
+data-styled.g9[id="sc-fsQipe"]{content:"FPlAr,"}/*!sc*/
+.fSrMkF{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.57143em;line-height:1.6em;color:#333333;margin:0 0 20px;}/*!sc*/
+data-styled.g10[id="sc-qRumy"]{content:"fSrMkF,"}/*!sc*/
+.coRuzE{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.27em;line-height:1.6em;color:#333333;}/*!sc*/
+data-styled.g11[id="sc-jsMahD"]{content:"coRuzE,"}/*!sc*/
+.jnShvT{color:#f8fafc;}/*!sc*/
+data-styled.g12[id="sc-kFuwaQ"]{content:"jnShvT,"}/*!sc*/
+.fA-dGxt{border-bottom:1px solid rgba(38, 50, 56, 0.3);margin:1em 0 1em 0;color:rgba(38, 50, 56, 0.5);font-weight:normal;text-transform:uppercase;font-size:0.929em;line-height:20px;}/*!sc*/
+data-styled.g13[id="sc-irTswZ"]{content:"fA-dGxt,"}/*!sc*/
+.jSIqAu{cursor:pointer;margin-left:-20px;padding:0;line-height:1;width:20px;display:inline-block;outline:0;}/*!sc*/
+.jSIqAu:before{content:'';width:15px;height:15px;background-size:contain;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA1MTIgNTEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj48cGF0aCBmaWxsPSIjMDEwMTAxIiBkPSJNNDU5LjcgMjMzLjRsLTkwLjUgOTAuNWMtNTAgNTAtMTMxIDUwLTE4MSAwIC03LjktNy44LTE0LTE2LjctMTkuNC0yNS44bDQyLjEtNDIuMWMyLTIgNC41LTMuMiA2LjgtNC41IDIuOSA5LjkgOCAxOS4zIDE1LjggMjcuMiAyNSAyNSA2NS42IDI0LjkgOTAuNSAwbDkwLjUtOTAuNWMyNS0yNSAyNS02NS42IDAtOTAuNSAtMjQuOS0yNS02NS41LTI1LTkwLjUgMGwtMzIuMiAzMi4yYy0yNi4xLTEwLjItNTQuMi0xMi45LTgxLjYtOC45bDY4LjYtNjguNmM1MC01MCAxMzEtNTAgMTgxIDBDNTA5LjYgMTAyLjMgNTA5LjYgMTgzLjQgNDU5LjcgMjMzLjR6TTIyMC4zIDM4Mi4ybC0zMi4yIDMyLjJjLTI1IDI0LjktNjUuNiAyNC45LTkwLjUgMCAtMjUtMjUtMjUtNjUuNiAwLTkwLjVsOTAuNS05MC41YzI1LTI1IDY1LjUtMjUgOTAuNSAwIDcuOCA3LjggMTIuOSAxNy4yIDE1LjggMjcuMSAyLjQtMS40IDQuOC0yLjUgNi44LTQuNWw0Mi4xLTQyYy01LjQtOS4yLTExLjYtMTgtMTkuNC0yNS44IC01MC01MC0xMzEtNTAtMTgxIDBsLTkwLjUgOTAuNWMtNTAgNTAtNTAgMTMxIDAgMTgxIDUwIDUwIDEzMSA1MCAxODEgMGw2OC42LTY4LjZDMjc0LjYgMzk1LjEgMjQ2LjQgMzkyLjMgMjIwLjMgMzgyLjJ6Ii8+PC9zdmc+Cg==');opacity:0.5;visibility:hidden;display:inline-block;vertical-align:middle;}/*!sc*/
+h1:hover>.jSIqAu::before,h2:hover>.jSIqAu::before,.jSIqAu:hover::before{visibility:visible;}/*!sc*/
+data-styled.g14[id="sc-csCMJq"]{content:"jSIqAu,"}/*!sc*/
+.cNCXIL{height:18px;width:18px;min-width:18px;vertical-align:middle;float:right;transition:transform 0.2s ease-out;transform:rotateZ(-90deg);}/*!sc*/
+.eiOVYa{height:1.3em;width:1.3em;min-width:1.3em;vertical-align:middle;transition:transform 0.2s ease-out;transform:rotateZ(-90deg);}/*!sc*/
+.jBCGvq{height:1.5em;width:1.5em;min-width:1.5em;vertical-align:middle;float:left;transition:transform 0.2s ease-out;transform:rotateZ(0);}/*!sc*/
+.jBCGvq polygon{fill:#16a34a;}/*!sc*/
+.RFJtd{height:18px;width:18px;min-width:18px;vertical-align:middle;transition:transform 0.2s ease-out;transform:rotateZ(0);}/*!sc*/
+.eCrrZv{height:1.5em;width:1.5em;min-width:1.5em;vertical-align:middle;float:left;transition:transform 0.2s ease-out;transform:rotateZ(-90deg);}/*!sc*/
+.eCrrZv polygon{fill:#dc2626;}/*!sc*/
+.ivEQut{height:20px;width:20px;min-width:20px;vertical-align:middle;float:right;transition:transform 0.2s ease-out;transform:rotateZ(0);}/*!sc*/
+.ivEQut polygon{fill:white;}/*!sc*/
+data-styled.g15[id="sc-fbJfz"]{content:"cNCXIL,eiOVYa,jBCGvq,RFJtd,eCrrZv,ivEQut,"}/*!sc*/
+.ejKudX{border-left:1px solid #90abe6;box-sizing:border-box;position:relative;padding:10px 10px 10px 0;}/*!sc*/
+@media screen and (max-width: 50rem){.ejKudX{display:block;overflow:hidden;}}/*!sc*/
+tr:first-of-type>.ejKudX,tr.last>.ejKudX{border-left-width:0;background-position:top left;background-repeat:no-repeat;background-size:1px 100%;}/*!sc*/
+tr:first-of-type>.ejKudX{background-image:linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 22px,
+      #90abe6 22px,
+      #90abe6 100%
+    );}/*!sc*/
+tr.last>.ejKudX{background-image:linear-gradient(
+      to bottom,
+      #90abe6 0%,
+      #90abe6 22px,
+      transparent 22px,
+      transparent 100%
+    );}/*!sc*/
+tr.last+tr>.ejKudX{border-left-color:transparent;}/*!sc*/
+tr.last:first-child>.ejKudX{background:none;border-left-color:transparent;}/*!sc*/
+data-styled.g18[id="sc-hAtEya"]{content:"ejKudX,"}/*!sc*/
+.dgTzmc{padding:0;}/*!sc*/
+data-styled.g19[id="sc-fmSAUj"]{content:"dgTzmc,"}/*!sc*/
+.eIujjv{vertical-align:top;line-height:20px;white-space:nowrap;font-size:13px;font-family:Courier,monospace;}/*!sc*/
+.eIujjv.deprecated{text-decoration:line-through;color:#707070;}/*!sc*/
+data-styled.g20[id="sc-fGFwA-d"]{content:"eIujjv,"}/*!sc*/
+.eFbtcu{border-bottom:1px solid #9fb4be;padding:10px 0;width:75%;box-sizing:border-box;}/*!sc*/
+tr.expanded .eFbtcu{border-bottom:none;}/*!sc*/
+@media screen and (max-width: 50rem){.eFbtcu{padding:0 20px;border-bottom:none;border-left:1px solid #90abe6;}tr.last>.eFbtcu{border-left:none;}}/*!sc*/
+data-styled.g21[id="sc-blLsxE"]{content:"eFbtcu,"}/*!sc*/
+.gDiaZF{color:#90abe6;font-family:Courier,monospace;margin-right:10px;}/*!sc*/
+.gDiaZF::before{content:'';display:inline-block;vertical-align:middle;width:10px;height:1px;background:#90abe6;}/*!sc*/
+.gDiaZF::after{content:'';display:inline-block;vertical-align:middle;width:1px;background:#90abe6;height:7px;}/*!sc*/
+data-styled.g22[id="sc-ieZDjf"]{content:"gDiaZF,"}/*!sc*/
+.fJpWlt{padding:1em;}/*!sc*/
+data-styled.g23[id="sc-dKfzgG"]{content:"fJpWlt,"}/*!sc*/
+.dybric{border-collapse:separate;border-radius:3px;font-size:14px;border-spacing:0;width:100%;}/*!sc*/
+.dybric >tr{vertical-align:middle;}/*!sc*/
+@media screen and (max-width: 50rem){.dybric{display:block;}.dybric >tr,.dybric >tbody>tr{display:block;}}/*!sc*/
+@media screen and (max-width: 50rem) and (-ms-high-contrast:none){.dybric td{float:left;width:100%;}}/*!sc*/
+.dybric .sc-dKfzgG,.dybric .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG,.dybric .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG{margin:1em;margin-right:0;background:#fafafa;}/*!sc*/
+.dybric .sc-dKfzgG .sc-dKfzgG,.dybric .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG,.dybric .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG .sc-dKfzgG{background:#ffffff;}/*!sc*/
+data-styled.g24[id="sc-hIqOWV"]{content:"dybric,"}/*!sc*/
+.TDaVe{font-size:0.9em;font-family:Courier,monospace;}/*!sc*/
+.TDaVe::after{content:' [';}/*!sc*/
+data-styled.g28[id="sc-bALXmJ"]{content:"TDaVe,"}/*!sc*/
+.jMuXGP{font-size:0.9em;font-family:Courier,monospace;}/*!sc*/
+.jMuXGP::after{content:']';}/*!sc*/
+data-styled.g29[id="sc-ivnCJg"]{content:"jMuXGP,"}/*!sc*/
+.nLYBH >ul{list-style:none;padding:0;margin:0;margin:0 -5px;}/*!sc*/
+.nLYBH >ul >li{padding:5px 10px;display:inline-block;background-color:#0d1219;border-bottom:1px solid rgba(0, 0, 0, 0.5);cursor:pointer;text-align:center;outline:none;color:#b1c7dd;margin:0 5px 5px 5px;border:1px solid #040608;border-radius:5px;min-width:60px;font-size:0.9em;font-weight:bold;}/*!sc*/
+.nLYBH >ul >li.react-tabs__tab--selected{color:#333333;background:#f8fafc;}/*!sc*/
+.nLYBH >ul >li.react-tabs__tab--selected:focus{outline:auto;}/*!sc*/
+.nLYBH >ul >li:only-child{flex:none;min-width:100px;}/*!sc*/
+.nLYBH >ul >li.tab-success{color:#16a34a;}/*!sc*/
+.nLYBH >ul >li.tab-redirect{color:#ea580c;}/*!sc*/
+.nLYBH >ul >li.tab-info{color:#87ceeb;}/*!sc*/
+.nLYBH >ul >li.tab-error{color:#dc2626;}/*!sc*/
+.nLYBH >.react-tabs__tab-panel{background:#0d1219;}/*!sc*/
+.nLYBH >.react-tabs__tab-panel>div,.nLYBH >.react-tabs__tab-panel>pre{padding:20px;margin:0;}/*!sc*/
+.nLYBH >.react-tabs__tab-panel>div>pre{padding:0;}/*!sc*/
+data-styled.g30[id="sc-cyRfQY"]{content:"nLYBH,"}/*!sc*/
+.dXXcln code[class*='language-'],.dXXcln pre[class*='language-']{text-shadow:0 -0.1em 0.2em black;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none;}/*!sc*/
+@media print{.dXXcln code[class*='language-'],.dXXcln pre[class*='language-']{text-shadow:none;}}/*!sc*/
+.dXXcln pre[class*='language-']{padding:1em;margin:0.5em 0;overflow:auto;}/*!sc*/
+.dXXcln .token.comment,.dXXcln .token.prolog,.dXXcln .token.doctype,.dXXcln .token.cdata{color:hsl(30, 20%, 50%);}/*!sc*/
+.dXXcln .token.punctuation{opacity:0.7;}/*!sc*/
+.dXXcln .namespace{opacity:0.7;}/*!sc*/
+.dXXcln .token.property,.dXXcln .token.tag,.dXXcln .token.number,.dXXcln .token.constant,.dXXcln .token.symbol{color:#4a8bb3;}/*!sc*/
+.dXXcln .token.boolean{color:#e64441;}/*!sc*/
+.dXXcln .token.selector,.dXXcln .token.attr-name,.dXXcln .token.string,.dXXcln .token.char,.dXXcln .token.builtin,.dXXcln .token.inserted{color:#a0fbaa;}/*!sc*/
+.dXXcln .token.selector+a,.dXXcln .token.attr-name+a,.dXXcln .token.string+a,.dXXcln .token.char+a,.dXXcln .token.builtin+a,.dXXcln .token.inserted+a,.dXXcln .token.selector+a:visited,.dXXcln .token.attr-name+a:visited,.dXXcln .token.string+a:visited,.dXXcln .token.char+a:visited,.dXXcln .token.builtin+a:visited,.dXXcln .token.inserted+a:visited{color:#4ed2ba;text-decoration:underline;}/*!sc*/
+.dXXcln .token.property.string{color:white;}/*!sc*/
+.dXXcln .token.operator,.dXXcln .token.entity,.dXXcln .token.url,.dXXcln .token.variable{color:hsl(40, 90%, 60%);}/*!sc*/
+.dXXcln .token.atrule,.dXXcln .token.attr-value,.dXXcln .token.keyword{color:hsl(350, 40%, 70%);}/*!sc*/
+.dXXcln .token.regex,.dXXcln .token.important{color:#e90;}/*!sc*/
+.dXXcln .token.important,.dXXcln .token.bold{font-weight:bold;}/*!sc*/
+.dXXcln .token.italic{font-style:italic;}/*!sc*/
+.dXXcln .token.entity{cursor:help;}/*!sc*/
+.dXXcln .token.deleted{color:red;}/*!sc*/
+data-styled.g32[id="sc-iKGpAq"]{content:"dXXcln,"}/*!sc*/
+.hZYZKU{opacity:0.7;transition:opacity 0.3s ease;text-align:right;}/*!sc*/
+.hZYZKU:focus-within{opacity:1;}/*!sc*/
+.hZYZKU >button{background-color:transparent;border:0;color:inherit;padding:2px 10px;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5em;cursor:pointer;outline:0;}/*!sc*/
+.hZYZKU >button :hover,.hZYZKU >button :focus{background:rgba(255, 255, 255, 0.1);}/*!sc*/
+data-styled.g33[id="sc-gjTGSz"]{content:"hZYZKU,"}/*!sc*/
+.bjdVtO:hover .sc-gjTGSz{opacity:1;}/*!sc*/
+data-styled.g34[id="sc-eACynQ"]{content:"bjdVtO,"}/*!sc*/
+.esgGfw{font-family:Courier,monospace;font-size:13px;overflow-x:auto;margin:0;white-space:pre;}/*!sc*/
+data-styled.g35[id="sc-bZPPFZ"]{content:"esgGfw,"}/*!sc*/
+.bNwKoT{position:relative;}/*!sc*/
+data-styled.g37[id="sc-kMrHXi"]{content:"bNwKoT,"}/*!sc*/
+.bzXJk{margin-left:10px;text-transform:none;font-size:0.929em;color:black;}/*!sc*/
+data-styled.g41[id="sc-gXSCqT"]{content:"bzXJk,"}/*!sc*/
+.cYRnWU{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:400;line-height:1.5em;}/*!sc*/
+.cYRnWU p:last-child{margin-bottom:0;}/*!sc*/
+.cYRnWU h1{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.85714em;line-height:1.6em;color:#2563eb;margin-top:0;}/*!sc*/
+.cYRnWU h2{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.57143em;line-height:1.6em;color:#333333;}/*!sc*/
+.cYRnWU code{color:#e53935;background-color:rgba(38, 50, 56, 0.05);font-family:Courier,monospace;border-radius:2px;border:1px solid rgba(38, 50, 56, 0.1);padding:0 5px;font-size:13px;font-weight:400;word-break:break-word;}/*!sc*/
+.cYRnWU pre{font-family:Courier,monospace;white-space:pre;background-color:#0d1219;color:white;padding:20px;overflow-x:auto;line-height:normal;border-radius:0;border:1px solid rgba(38, 50, 56, 0.1);}/*!sc*/
+.cYRnWU pre code{background-color:transparent;color:white;padding:0;}/*!sc*/
+.cYRnWU pre code:before,.cYRnWU pre code:after{content:none;}/*!sc*/
+.cYRnWU blockquote{margin:0;margin-bottom:1em;padding:0 15px;color:#777;border-left:4px solid #ddd;}/*!sc*/
+.cYRnWU img{max-width:100%;box-sizing:content-box;}/*!sc*/
+.cYRnWU ul,.cYRnWU ol{padding-left:2em;margin:0;margin-bottom:1em;}/*!sc*/
+.cYRnWU ul ul,.cYRnWU ol ul,.cYRnWU ul ol,.cYRnWU ol ol{margin-bottom:0;margin-top:0;}/*!sc*/
+.cYRnWU table{display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all;border-collapse:collapse;border-spacing:0;margin-top:1.5em;margin-bottom:1.5em;}/*!sc*/
+.cYRnWU table tr{background-color:#fff;border-top:1px solid #ccc;}/*!sc*/
+.cYRnWU table tr:nth-child(2n){background-color:#fafafa;}/*!sc*/
+.cYRnWU table th,.cYRnWU table td{padding:6px 13px;border:1px solid #ddd;}/*!sc*/
+.cYRnWU table th{text-align:left;font-weight:bold;}/*!sc*/
+.cYRnWU .share-link{cursor:pointer;margin-left:-20px;padding:0;line-height:1;width:20px;display:inline-block;outline:0;}/*!sc*/
+.cYRnWU .share-link:before{content:'';width:15px;height:15px;background-size:contain;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA1MTIgNTEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj48cGF0aCBmaWxsPSIjMDEwMTAxIiBkPSJNNDU5LjcgMjMzLjRsLTkwLjUgOTAuNWMtNTAgNTAtMTMxIDUwLTE4MSAwIC03LjktNy44LTE0LTE2LjctMTkuNC0yNS44bDQyLjEtNDIuMWMyLTIgNC41LTMuMiA2LjgtNC41IDIuOSA5LjkgOCAxOS4zIDE1LjggMjcuMiAyNSAyNSA2NS42IDI0LjkgOTAuNSAwbDkwLjUtOTAuNWMyNS0yNSAyNS02NS42IDAtOTAuNSAtMjQuOS0yNS02NS41LTI1LTkwLjUgMGwtMzIuMiAzMi4yYy0yNi4xLTEwLjItNTQuMi0xMi45LTgxLjYtOC45bDY4LjYtNjguNmM1MC01MCAxMzEtNTAgMTgxIDBDNTA5LjYgMTAyLjMgNTA5LjYgMTgzLjQgNDU5LjcgMjMzLjR6TTIyMC4zIDM4Mi4ybC0zMi4yIDMyLjJjLTI1IDI0LjktNjUuNiAyNC45LTkwLjUgMCAtMjUtMjUtMjUtNjUuNiAwLTkwLjVsOTAuNS05MC41YzI1LTI1IDY1LjUtMjUgOTAuNSAwIDcuOCA3LjggMTIuOSAxNy4yIDE1LjggMjcuMSAyLjQtMS40IDQuOC0yLjUgNi44LTQuNWw0Mi4xLTQyYy01LjQtOS4yLTExLjYtMTgtMTkuNC0yNS44IC01MC01MC0xMzEtNTAtMTgxIDBsLTkwLjUgOTAuNWMtNTAgNTAtNTAgMTMxIDAgMTgxIDUwIDUwIDEzMSA1MCAxODEgMGw2OC42LTY4LjZDMjc0LjYgMzk1LjEgMjQ2LjQgMzkyLjMgMjIwLjMgMzgyLjJ6Ii8+PC9zdmc+Cg==');opacity:0.5;visibility:hidden;display:inline-block;vertical-align:middle;}/*!sc*/
+.cYRnWU h1:hover>.share-link::before,.cYRnWU h2:hover>.share-link::before,.cYRnWU .share-link:hover::before{visibility:visible;}/*!sc*/
+.cYRnWU a{text-decoration:auto;color:#2563eb;}/*!sc*/
+.cYRnWU a:visited{color:#2563eb;}/*!sc*/
+.cYRnWU a:hover{color:#82a6f4;text-decoration:auto;}/*!sc*/
+.jVUUoi{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:400;line-height:1.5em;}/*!sc*/
+.jVUUoi p:last-child{margin-bottom:0;}/*!sc*/
+.jVUUoi p:first-child{margin-top:0;}/*!sc*/
+.jVUUoi p:last-child{margin-bottom:0;}/*!sc*/
+.jVUUoi p{display:inline-block;}/*!sc*/
+.jVUUoi h1{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.85714em;line-height:1.6em;color:#2563eb;margin-top:0;}/*!sc*/
+.jVUUoi h2{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.57143em;line-height:1.6em;color:#333333;}/*!sc*/
+.jVUUoi code{color:#e53935;background-color:rgba(38, 50, 56, 0.05);font-family:Courier,monospace;border-radius:2px;border:1px solid rgba(38, 50, 56, 0.1);padding:0 5px;font-size:13px;font-weight:400;word-break:break-word;}/*!sc*/
+.jVUUoi pre{font-family:Courier,monospace;white-space:pre;background-color:#0d1219;color:white;padding:20px;overflow-x:auto;line-height:normal;border-radius:0;border:1px solid rgba(38, 50, 56, 0.1);}/*!sc*/
+.jVUUoi pre code{background-color:transparent;color:white;padding:0;}/*!sc*/
+.jVUUoi pre code:before,.jVUUoi pre code:after{content:none;}/*!sc*/
+.jVUUoi blockquote{margin:0;margin-bottom:1em;padding:0 15px;color:#777;border-left:4px solid #ddd;}/*!sc*/
+.jVUUoi img{max-width:100%;box-sizing:content-box;}/*!sc*/
+.jVUUoi ul,.jVUUoi ol{padding-left:2em;margin:0;margin-bottom:1em;}/*!sc*/
+.jVUUoi ul ul,.jVUUoi ol ul,.jVUUoi ul ol,.jVUUoi ol ol{margin-bottom:0;margin-top:0;}/*!sc*/
+.jVUUoi table{display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all;border-collapse:collapse;border-spacing:0;margin-top:1.5em;margin-bottom:1.5em;}/*!sc*/
+.jVUUoi table tr{background-color:#fff;border-top:1px solid #ccc;}/*!sc*/
+.jVUUoi table tr:nth-child(2n){background-color:#fafafa;}/*!sc*/
+.jVUUoi table th,.jVUUoi table td{padding:6px 13px;border:1px solid #ddd;}/*!sc*/
+.jVUUoi table th{text-align:left;font-weight:bold;}/*!sc*/
+.jVUUoi .share-link{cursor:pointer;margin-left:-20px;padding:0;line-height:1;width:20px;display:inline-block;outline:0;}/*!sc*/
+.jVUUoi .share-link:before{content:'';width:15px;height:15px;background-size:contain;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA1MTIgNTEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj48cGF0aCBmaWxsPSIjMDEwMTAxIiBkPSJNNDU5LjcgMjMzLjRsLTkwLjUgOTAuNWMtNTAgNTAtMTMxIDUwLTE4MSAwIC03LjktNy44LTE0LTE2LjctMTkuNC0yNS44bDQyLjEtNDIuMWMyLTIgNC41LTMuMiA2LjgtNC41IDIuOSA5LjkgOCAxOS4zIDE1LjggMjcuMiAyNSAyNSA2NS42IDI0LjkgOTAuNSAwbDkwLjUtOTAuNWMyNS0yNSAyNS02NS42IDAtOTAuNSAtMjQuOS0yNS02NS41LTI1LTkwLjUgMGwtMzIuMiAzMi4yYy0yNi4xLTEwLjItNTQuMi0xMi45LTgxLjYtOC45bDY4LjYtNjguNmM1MC01MCAxMzEtNTAgMTgxIDBDNTA5LjYgMTAyLjMgNTA5LjYgMTgzLjQgNDU5LjcgMjMzLjR6TTIyMC4zIDM4Mi4ybC0zMi4yIDMyLjJjLTI1IDI0LjktNjUuNiAyNC45LTkwLjUgMCAtMjUtMjUtMjUtNjUuNiAwLTkwLjVsOTAuNS05MC41YzI1LTI1IDY1LjUtMjUgOTAuNSAwIDcuOCA3LjggMTIuOSAxNy4yIDE1LjggMjcuMSAyLjQtMS40IDQuOC0yLjUgNi44LTQuNWw0Mi4xLTQyYy01LjQtOS4yLTExLjYtMTgtMTkuNC0yNS44IC01MC01MC0xMzEtNTAtMTgxIDBsLTkwLjUgOTAuNWMtNTAgNTAtNTAgMTMxIDAgMTgxIDUwIDUwIDEzMSA1MCAxODEgMGw2OC42LTY4LjZDMjc0LjYgMzk1LjEgMjQ2LjQgMzkyLjMgMjIwLjMgMzgyLjJ6Ii8+PC9zdmc+Cg==');opacity:0.5;visibility:hidden;display:inline-block;vertical-align:middle;}/*!sc*/
+.jVUUoi h1:hover>.share-link::before,.jVUUoi h2:hover>.share-link::before,.jVUUoi .share-link:hover::before{visibility:visible;}/*!sc*/
+.jVUUoi a{text-decoration:auto;color:#2563eb;}/*!sc*/
+.jVUUoi a:visited{color:#2563eb;}/*!sc*/
+.jVUUoi a:hover{color:#82a6f4;text-decoration:auto;}/*!sc*/
+.dlhwia{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:400;line-height:1.5em;}/*!sc*/
+.dlhwia p:last-child{margin-bottom:0;}/*!sc*/
+.dlhwia p:first-child{margin-top:0;}/*!sc*/
+.dlhwia p:last-child{margin-bottom:0;}/*!sc*/
+.dlhwia h1{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.85714em;line-height:1.6em;color:#2563eb;margin-top:0;}/*!sc*/
+.dlhwia h2{font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:600;font-size:1.57143em;line-height:1.6em;color:#333333;}/*!sc*/
+.dlhwia code{color:#e53935;background-color:rgba(38, 50, 56, 0.05);font-family:Courier,monospace;border-radius:2px;border:1px solid rgba(38, 50, 56, 0.1);padding:0 5px;font-size:13px;font-weight:400;word-break:break-word;}/*!sc*/
+.dlhwia pre{font-family:Courier,monospace;white-space:pre;background-color:#0d1219;color:white;padding:20px;overflow-x:auto;line-height:normal;border-radius:0;border:1px solid rgba(38, 50, 56, 0.1);}/*!sc*/
+.dlhwia pre code{background-color:transparent;color:white;padding:0;}/*!sc*/
+.dlhwia pre code:before,.dlhwia pre code:after{content:none;}/*!sc*/
+.dlhwia blockquote{margin:0;margin-bottom:1em;padding:0 15px;color:#777;border-left:4px solid #ddd;}/*!sc*/
+.dlhwia img{max-width:100%;box-sizing:content-box;}/*!sc*/
+.dlhwia ul,.dlhwia ol{padding-left:2em;margin:0;margin-bottom:1em;}/*!sc*/
+.dlhwia ul ul,.dlhwia ol ul,.dlhwia ul ol,.dlhwia ol ol{margin-bottom:0;margin-top:0;}/*!sc*/
+.dlhwia table{display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all;border-collapse:collapse;border-spacing:0;margin-top:1.5em;margin-bottom:1.5em;}/*!sc*/
+.dlhwia table tr{background-color:#fff;border-top:1px solid #ccc;}/*!sc*/
+.dlhwia table tr:nth-child(2n){background-color:#fafafa;}/*!sc*/
+.dlhwia table th,.dlhwia table td{padding:6px 13px;border:1px solid #ddd;}/*!sc*/
+.dlhwia table th{text-align:left;font-weight:bold;}/*!sc*/
+.dlhwia .share-link{cursor:pointer;margin-left:-20px;padding:0;line-height:1;width:20px;display:inline-block;outline:0;}/*!sc*/
+.dlhwia .share-link:before{content:'';width:15px;height:15px;background-size:contain;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA1MTIgNTEyIiB4bWw6c3BhY2U9InByZXNlcnZlIj48cGF0aCBmaWxsPSIjMDEwMTAxIiBkPSJNNDU5LjcgMjMzLjRsLTkwLjUgOTAuNWMtNTAgNTAtMTMxIDUwLTE4MSAwIC03LjktNy44LTE0LTE2LjctMTkuNC0yNS44bDQyLjEtNDIuMWMyLTIgNC41LTMuMiA2LjgtNC41IDIuOSA5LjkgOCAxOS4zIDE1LjggMjcuMiAyNSAyNSA2NS42IDI0LjkgOTAuNSAwbDkwLjUtOTAuNWMyNS0yNSAyNS02NS42IDAtOTAuNSAtMjQuOS0yNS02NS41LTI1LTkwLjUgMGwtMzIuMiAzMi4yYy0yNi4xLTEwLjItNTQuMi0xMi45LTgxLjYtOC45bDY4LjYtNjguNmM1MC01MCAxMzEtNTAgMTgxIDBDNTA5LjYgMTAyLjMgNTA5LjYgMTgzLjQgNDU5LjcgMjMzLjR6TTIyMC4zIDM4Mi4ybC0zMi4yIDMyLjJjLTI1IDI0LjktNjUuNiAyNC45LTkwLjUgMCAtMjUtMjUtMjUtNjUuNiAwLTkwLjVsOTAuNS05MC41YzI1LTI1IDY1LjUtMjUgOTAuNSAwIDcuOCA3LjggMTIuOSAxNy4yIDE1LjggMjcuMSAyLjQtMS40IDQuOC0yLjUgNi44LTQuNWw0Mi4xLTQyYy01LjQtOS4yLTExLjYtMTgtMTkuNC0yNS44IC01MC01MC0xMzEtNTAtMTgxIDBsLTkwLjUgOTAuNWMtNTAgNTAtNTAgMTMxIDAgMTgxIDUwIDUwIDEzMSA1MCAxODEgMGw2OC42LTY4LjZDMjc0LjYgMzk1LjEgMjQ2LjQgMzkyLjMgMjIwLjMgMzgyLjJ6Ii8+PC9zdmc+Cg==');opacity:0.5;visibility:hidden;display:inline-block;vertical-align:middle;}/*!sc*/
+.dlhwia h1:hover>.share-link::before,.dlhwia h2:hover>.share-link::before,.dlhwia .share-link:hover::before{visibility:visible;}/*!sc*/
+.dlhwia a{text-decoration:auto;color:#2563eb;}/*!sc*/
+.dlhwia a:visited{color:#2563eb;}/*!sc*/
+.dlhwia a:hover{color:#82a6f4;text-decoration:auto;}/*!sc*/
+data-styled.g42[id="sc-cCYyou"]{content:"cYRnWU,jVUUoi,dlhwia,"}/*!sc*/
+.dkmSdy{display:inline;}/*!sc*/
+data-styled.g43[id="sc-cjERFZ"]{content:"dkmSdy,"}/*!sc*/
+.fJsoyS{position:relative;}/*!sc*/
+data-styled.g44[id="sc-jegxcw"]{content:"fJsoyS,"}/*!sc*/
+.iLjyyA:hover>.sc-gjTGSz{opacity:1;}/*!sc*/
+data-styled.g49[id="sc-cRZddz"]{content:"iLjyyA,"}/*!sc*/
+.jKIGwd{font-family:Courier,monospace;font-size:13px;white-space:pre;contain:content;overflow-x:auto;}/*!sc*/
+.jKIGwd .redoc-json code>.collapser{display:none;pointer-events:none;}/*!sc*/
+.jKIGwd .callback-function{color:gray;}/*!sc*/
+.jKIGwd .collapser:after{content:'-';cursor:pointer;}/*!sc*/
+.jKIGwd .collapsed>.collapser:after{content:'+';cursor:pointer;}/*!sc*/
+.jKIGwd .ellipsis:after{content:' … ';}/*!sc*/
+.jKIGwd .collapsible{margin-left:2em;}/*!sc*/
+.jKIGwd .hoverable{padding-top:1px;padding-bottom:1px;padding-left:2px;padding-right:2px;border-radius:2px;}/*!sc*/
+.jKIGwd .hovered{background-color:rgba(235, 238, 249, 1);}/*!sc*/
+.jKIGwd .collapser{background-color:transparent;border:0;color:#fff;font-family:Courier,monospace;font-size:13px;padding-right:6px;padding-left:6px;padding-top:0;padding-bottom:0;display:flex;align-items:center;justify-content:center;width:15px;height:15px;position:absolute;top:4px;left:-1.5em;cursor:default;user-select:none;-webkit-user-select:none;padding:2px;}/*!sc*/
+.jKIGwd .collapser:focus{outline-color:#fff;outline-style:dotted;outline-width:1px;}/*!sc*/
+.jKIGwd ul{list-style-type:none;padding:0px;margin:0px 0px 0px 26px;}/*!sc*/
+.jKIGwd li{position:relative;display:block;}/*!sc*/
+.jKIGwd .hoverable{display:inline-block;}/*!sc*/
+.jKIGwd .selected{outline-style:solid;outline-width:1px;outline-style:dotted;}/*!sc*/
+.jKIGwd .collapsed>.collapsible{display:none;}/*!sc*/
+.jKIGwd .ellipsis{display:none;}/*!sc*/
+.jKIGwd .collapsed>.ellipsis{display:inherit;}/*!sc*/
+data-styled.g50[id="sc-jMAIzW"]{content:"jKIGwd,"}/*!sc*/
+.ftdJDo{padding:0.9em;background-color:rgba(30,41,59,0.4);margin:0 0 10px 0;display:block;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:0.929em;line-height:1.5em;}/*!sc*/
+data-styled.g51[id="sc-dQelHO"]{content:"ftdJDo,"}/*!sc*/
+.jYskbg{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:12px;position:absolute;z-index:1;top:-11px;left:12px;font-weight:600;color:rgba(248,250,252,0.7);}/*!sc*/
+data-styled.g52[id="sc-bCDidX"]{content:"jYskbg,"}/*!sc*/
+.gpxHhK{position:relative;}/*!sc*/
+data-styled.g53[id="sc-cPlDXk"]{content:"gpxHhK,"}/*!sc*/
+.ksuOBo{margin-top:15px;}/*!sc*/
+data-styled.g56[id="sc-hVkBjf"]{content:"ksuOBo,"}/*!sc*/
+.bXwTFl.deprecated span.property-name{text-decoration:line-through;color:#707070;}/*!sc*/
+.bXwTFl button{background-color:transparent;border:0;outline:0;font-size:13px;font-family:Courier,monospace;cursor:pointer;padding:0;color:#333333;}/*!sc*/
+.bXwTFl button:focus{font-weight:600;}/*!sc*/
+.bXwTFl .sc-fbJfz{height:1.1em;width:1.1em;}/*!sc*/
+.bXwTFl .sc-fbJfz polygon{fill:#666;}/*!sc*/
+data-styled.g57[id="sc-jhSXcs"]{content:"bXwTFl,"}/*!sc*/
+.bPAaet{vertical-align:middle;font-size:13px;line-height:20px;}/*!sc*/
+data-styled.g58[id="sc-gUrTyB"]{content:"bPAaet,"}/*!sc*/
+.UMvzF{color:rgba(102,102,102,0.9);}/*!sc*/
+data-styled.g59[id="sc-kZGvTq"]{content:"UMvzF,"}/*!sc*/
+.fEQrHJ{color:#666;}/*!sc*/
+data-styled.g60[id="sc-iMfspz"]{content:"fEQrHJ,"}/*!sc*/
+.kEFcTG{color:#666;word-break:break-word;}/*!sc*/
+data-styled.g61[id="sc-jfSnVt"]{content:"kEFcTG,"}/*!sc*/
+.bgtVNx{color:#dc2626;font-size:0.9em;font-weight:normal;margin-left:20px;line-height:1;}/*!sc*/
+data-styled.g62[id="sc-eKYjSU"]{content:"bgtVNx,"}/*!sc*/
+.eShQxX{border-radius:2px;word-break:break-word;background-color:rgba(51,51,51,0.05);color:rgba(51,51,51,0.9);padding:0 5px;border:1px solid rgba(51,51,51,0.1);font-family:Courier,monospace;}/*!sc*/
+.sc-ldFCYc+.sc-ldFCYc{margin-left:0;}/*!sc*/
+data-styled.g66[id="sc-ldFCYc"]{content:"eShQxX,"}/*!sc*/
+.hGGzvN{border-radius:2px;background-color:rgba(130,166,244,0.05);color:rgba(37,99,235,0.9);margin:0 5px;padding:0 5px;border:1px solid rgba(37,99,235,0.1);}/*!sc*/
+.sc-cmEaii+.sc-cmEaii{margin-left:0;}/*!sc*/
+data-styled.g68[id="sc-cmEaii"]{content:"hGGzvN,"}/*!sc*/
+.jvYFSK table{margin-bottom:0.2em;}/*!sc*/
+data-styled.g71[id="sc-fYdXmo"]{content:"jvYFSK,"}/*!sc*/
+.duyshr{padding-left:10px;}/*!sc*/
+data-styled.g76[id="sc-jPYHJF"]{content:"duyshr,"}/*!sc*/
+.fDVKmT:after{content:' and ';font-weight:normal;}/*!sc*/
+.fDVKmT:last-child:after{content:none;}/*!sc*/
+.fDVKmT a{text-decoration:auto;color:#2563eb;}/*!sc*/
+.fDVKmT a:visited{color:#2563eb;}/*!sc*/
+.fDVKmT a:hover{color:#82a6f4;text-decoration:auto;}/*!sc*/
+data-styled.g81[id="sc-hNeXkj"]{content:"fDVKmT,"}/*!sc*/
+.cWReYj{white-space:nowrap;}/*!sc*/
+.cWReYj:after{content:' or ';white-space:pre;}/*!sc*/
+.cWReYj:last-child:after,.cWReYj:only-child:after{content:none;}/*!sc*/
+.cWReYj a{text-decoration:auto;color:#2563eb;}/*!sc*/
+.cWReYj a:visited{color:#2563eb;}/*!sc*/
+.cWReYj a:hover{color:#82a6f4;text-decoration:auto;}/*!sc*/
+data-styled.g82[id="sc-dskThK"]{content:"cWReYj,"}/*!sc*/
+.kuPPCO{flex:1 1 auto;cursor:pointer;}/*!sc*/
+data-styled.g83[id="sc-cYRmzp"]{content:"kuPPCO,"}/*!sc*/
+.gZngKQ{width:75%;text-overflow:ellipsis;border-radius:4px;overflow:hidden;}/*!sc*/
+@media screen and (max-width: 50rem){.gZngKQ{margin-top:10px;}}/*!sc*/
+data-styled.g84[id="sc-jTsRVM"]{content:"gZngKQ,"}/*!sc*/
+.qtYpT{display:inline-block;margin:0;}/*!sc*/
+data-styled.g85[id="sc-jOQpHb"]{content:"qtYpT,"}/*!sc*/
+.pzAgN{width:100%;display:flex;margin:1em 0;flex-direction:row;}/*!sc*/
+@media screen and (max-width: 50rem){.pzAgN{flex-direction:column;}}/*!sc*/
+data-styled.g86[id="sc-ftWlEC"]{content:"pzAgN,"}/*!sc*/
+.bSStQp{margin-top:0;margin-bottom:0.5em;}/*!sc*/
+data-styled.g92[id="sc-crPCXn"]{content:"bSStQp,"}/*!sc*/
+.dfuuzt::before{content:'|';display:inline-block;opacity:0.5;width:15px;text-align:center;}/*!sc*/
+.dfuuzt:last-child::after{display:none;}/*!sc*/
+data-styled.g94[id="sc-bqWVmJ"]{content:"dfuuzt,"}/*!sc*/
+.gUaytm{overflow:hidden;}/*!sc*/
+data-styled.g95[id="sc-gHbYXW"]{content:"gUaytm,"}/*!sc*/
+.cNLDQk{display:flex;flex-wrap:wrap;margin-left:-15px;}/*!sc*/
+data-styled.g96[id="sc-etAVuf"]{content:"cNLDQk,"}/*!sc*/
+.crZpxP{max-height:280px;max-width:280px;padding:2px;width:100%;display:block;}/*!sc*/
+data-styled.g97[id="sc-fGjrns"]{content:"crZpxP,"}/*!sc*/
+.iNeZQZ{text-align:center;}/*!sc*/
+data-styled.g98[id="sc-dsInJB"]{content:"iNeZQZ,"}/*!sc*/
+.fBbrZC{width:9ex;display:inline-block;height:13px;line-height:13px;background-color:#333;border-radius:3px;background-repeat:no-repeat;background-position:6px 4px;font-size:7px;font-family:Verdana,sans-serif;color:white;text-transform:uppercase;text-align:center;font-weight:bold;vertical-align:middle;margin-right:6px;margin-top:2px;}/*!sc*/
+.fBbrZC.get{background-color:#2F8132;}/*!sc*/
+.fBbrZC.post{background-color:#186FAF;}/*!sc*/
+.fBbrZC.put{background-color:#95507c;}/*!sc*/
+.fBbrZC.options{background-color:#947014;}/*!sc*/
+.fBbrZC.patch{background-color:#bf581d;}/*!sc*/
+.fBbrZC.delete{background-color:#cc3333;}/*!sc*/
+.fBbrZC.basic{background-color:#707070;}/*!sc*/
+.fBbrZC.link{background-color:#07818F;}/*!sc*/
+.fBbrZC.head{background-color:#A23DAD;}/*!sc*/
+.fBbrZC.hook{background-color:#2563eb;}/*!sc*/
+.fBbrZC.schema{background-color:#707070;}/*!sc*/
+data-styled.g100[id="sc-YtoFD"]{content:"fBbrZC,"}/*!sc*/
+.fpIsZT{margin:0;padding:0;}/*!sc*/
+.fpIsZT:first-child{padding-bottom:32px;}/*!sc*/
+.sc-imaUOy .sc-imaUOy{font-size:0.929em;}/*!sc*/
+.cjNZVC{margin:0;padding:0;display:none;}/*!sc*/
+.cjNZVC:first-child{padding-bottom:32px;}/*!sc*/
+.sc-imaUOy .sc-imaUOy{font-size:0.929em;}/*!sc*/
+data-styled.g101[id="sc-imaUOy"]{content:"fpIsZT,cjNZVC,"}/*!sc*/
+.cVgssJ{list-style:none inside none;overflow:hidden;text-overflow:ellipsis;padding:0;}/*!sc*/
+.hNQAEn{list-style:none inside none;overflow:hidden;text-overflow:ellipsis;padding:0;margin-top:15px;}/*!sc*/
+data-styled.g102[id="sc-vjKnv"]{content:"cVgssJ,hNQAEn,"}/*!sc*/
+.bYChVb{cursor:pointer;color:#374151;margin:0;padding:12.5px 20px;display:flex;justify-content:space-between;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:0.929em;text-transform:none;background-color:#fafafa;}/*!sc*/
+.bYChVb:hover{color:#111827;background-color:#e1e1e1;}/*!sc*/
+.bYChVb .sc-fbJfz{height:1.5em;width:1.5em;}/*!sc*/
+.bYChVb .sc-fbJfz polygon{fill:#374151;}/*!sc*/
+.gHsHXM{cursor:pointer;color:#374151;margin:0;padding:12.5px 20px;display:flex;justify-content:space-between;font-family:Inter,system-ui,-apple-system,sans-serif;opacity:0.7;text-transform:uppercase;font-size:0.8em;padding-bottom:0;cursor:default;background-color:#fafafa;}/*!sc*/
+.gHsHXM .sc-fbJfz{height:1.5em;width:1.5em;}/*!sc*/
+.gHsHXM .sc-fbJfz polygon{fill:#374151;}/*!sc*/
+.bQPfsZ{cursor:pointer;color:#374151;margin:0;padding:12.5px 20px;display:flex;justify-content:space-between;font-family:Inter,system-ui,-apple-system,sans-serif;background-color:#fafafa;}/*!sc*/
+.bQPfsZ:hover{color:#111827;background-color:#ededed;}/*!sc*/
+.bQPfsZ .sc-fbJfz{height:1.5em;width:1.5em;}/*!sc*/
+.bQPfsZ .sc-fbJfz polygon{fill:#374151;}/*!sc*/
+data-styled.g103[id="sc-bjMMwc"]{content:"bYChVb,gHsHXM,bQPfsZ,"}/*!sc*/
+.jZTjzp{display:inline-block;vertical-align:middle;width:calc(100% - 38px);overflow:hidden;text-overflow:ellipsis;}/*!sc*/
+data-styled.g104[id="sc-eIrltV"]{content:"jZTjzp,"}/*!sc*/
+.dJoFUJ{font-size:0.8em;margin-top:10px;text-align:center;position:fixed;width:280px;bottom:0;background:#fafafa;}/*!sc*/
+.dJoFUJ a,.dJoFUJ a:visited,.dJoFUJ a:hover{color:#374151!important;padding:5px 0;border-top:1px solid #e1e1e1;text-decoration:none;display:flex;align-items:center;justify-content:center;}/*!sc*/
+.dJoFUJ img{width:15px;margin-right:5px;}/*!sc*/
+@media screen and (max-width: 50rem){.dJoFUJ{width:100%;}}/*!sc*/
+data-styled.g105[id="sc-hAYhfO"]{content:"dJoFUJ,"}/*!sc*/
+.dHdMVa{cursor:pointer;position:relative;margin-bottom:5px;}/*!sc*/
+data-styled.g111[id="sc-fYzRkH"]{content:"dHdMVa,"}/*!sc*/
+.dkiPkt{font-family:Courier,monospace;margin-left:10px;flex:1;overflow-x:hidden;text-overflow:ellipsis;}/*!sc*/
+data-styled.g112[id="sc-GJyyy"]{content:"dkiPkt,"}/*!sc*/
+.brdqMn{outline:0;color:inherit;width:100%;text-align:left;cursor:pointer;padding:10px 30px 10px 20px;border-radius:4px 4px 0 0;background-color:#0d1219;display:flex;white-space:nowrap;align-items:center;border:1px solid transparent;border-bottom:0;transition:border-color 0.25s ease;}/*!sc*/
+.brdqMn ..sc-GJyyy{color:#ffffff;}/*!sc*/
+.brdqMn:focus{box-shadow:inset 0 2px 2px rgba(0, 0, 0, 0.45),0 2px 0 rgba(128, 128, 128, 0.25);}/*!sc*/
+data-styled.g113[id="sc-jYvNnh"]{content:"brdqMn,"}/*!sc*/
+.dUAhlZ{font-size:0.929em;line-height:20px;background-color:#2F8132;color:#ffffff;padding:3px 10px;text-transform:uppercase;font-family:Inter,system-ui,-apple-system,sans-serif;margin:0;}/*!sc*/
+data-styled.g114[id="sc-eGFuAY"]{content:"dUAhlZ,"}/*!sc*/
+.dplsyJ{position:absolute;width:100%;z-index:100;background:#fafafa;color:#263238;box-sizing:border-box;box-shadow:0 0 6px rgba(0, 0, 0, 0.33);overflow:hidden;border-bottom-left-radius:4px;border-bottom-right-radius:4px;transition:all 0.25s ease;visibility:hidden;transform:translateY(-50%) scaleY(0);}/*!sc*/
+data-styled.g115[id="sc-fnxdBX"]{content:"dplsyJ,"}/*!sc*/
+.cNCbuV{padding:10px;}/*!sc*/
+data-styled.g116[id="sc-llcuoK"]{content:"cNCbuV,"}/*!sc*/
+.grUGKO{padding:5px;border:1px solid #ccc;background:#fff;word-break:break-all;color:#2563eb;}/*!sc*/
+.grUGKO >span{color:#333333;}/*!sc*/
+data-styled.g117[id="sc-jnsZEx"]{content:"grUGKO,"}/*!sc*/
+.ciPgeM{display:block;border:0;width:100%;text-align:left;padding:10px;border-radius:2px;margin-bottom:4px;line-height:1.5em;cursor:pointer;color:#16a34a;background-color:rgba(22,163,74,0.07);}/*!sc*/
+.ciPgeM:focus{outline:auto #16a34a;}/*!sc*/
+.VEllf{display:block;border:0;width:100%;text-align:left;padding:10px;border-radius:2px;margin-bottom:4px;line-height:1.5em;cursor:pointer;color:#dc2626;background-color:rgba(220,38,38,0.07);}/*!sc*/
+.VEllf:focus{outline:auto #dc2626;}/*!sc*/
+data-styled.g120[id="sc-caslwi"]{content:"ciPgeM,VEllf,"}/*!sc*/
+.iODxiF{padding:10px;}/*!sc*/
+data-styled.g121[id="sc-hlindU"]{content:"iODxiF,"}/*!sc*/
+.jJkGwY{vertical-align:top;}/*!sc*/
+data-styled.g123[id="sc-fYaxgW"]{content:"jJkGwY,"}/*!sc*/
+.hsJdXF{font-size:1.3em;padding:0.2em 0;margin:3em 0 1.1em;color:#333333;font-weight:normal;}/*!sc*/
+data-styled.g124[id="sc-fJjTez"]{content:"hsJdXF,"}/*!sc*/
+.dUdgLx{margin-bottom:30px;}/*!sc*/
+data-styled.g129[id="sc-iERabE"]{content:"dUdgLx,"}/*!sc*/
+.jwdNLY{user-select:none;width:20px;height:20px;align-self:center;display:flex;flex-direction:column;color:#2563eb;}/*!sc*/
+data-styled.g130[id="sc-iqavZh"]{content:"jwdNLY,"}/*!sc*/
+.faEUyn{width:280px;background-color:#fafafa;overflow:hidden;display:flex;flex-direction:column;backface-visibility:hidden;height:100vh;position:sticky;position:-webkit-sticky;top:0;}/*!sc*/
+@media screen and (max-width: 50rem){.faEUyn{position:fixed;z-index:20;width:100%;background:#fafafa;display:none;}}/*!sc*/
+@media print{.faEUyn{display:none;}}/*!sc*/
+data-styled.g131[id="sc-eXHjA-d"]{content:"faEUyn,"}/*!sc*/
+.DMiJL{outline:none;user-select:none;background-color:#2563eb;color:#2563eb;display:none;cursor:pointer;position:fixed;right:20px;z-index:100;border-radius:50%;box-shadow:0 0 20px rgba(0, 0, 0, 0.3);bottom:44px;width:60px;height:60px;padding:0 20px;}/*!sc*/
+@media screen and (max-width: 50rem){.DMiJL{display:flex;}}/*!sc*/
+.DMiJL svg{color:#ffffff;}/*!sc*/
+@media print{.DMiJL{display:none;}}/*!sc*/
+data-styled.g132[id="sc-kVmAmQ"]{content:"DMiJL,"}/*!sc*/
+.gNyqUM{font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;font-weight:400;line-height:1.5em;color:#333333;display:flex;position:relative;text-align:left;-webkit-font-smoothing:antialiased;font-smoothing:antialiased;text-rendering:optimizeSpeed!important;tap-highlight-color:rgba(0, 0, 0, 0);text-size-adjust:100%;}/*!sc*/
+.gNyqUM *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(255, 255, 255, 0);}/*!sc*/
+data-styled.g133[id="sc-dxnOzf"]{content:"gNyqUM,"}/*!sc*/
+.hsrZcq{z-index:1;position:relative;overflow:hidden;width:calc(100% - 280px);contain:layout;}/*!sc*/
+@media print,screen and (max-width: 50rem){.hsrZcq{width:100%;}}/*!sc*/
+data-styled.g134[id="sc-juTflS"]{content:"hsrZcq,"}/*!sc*/
+.gXxLqT{background:#1e293b;position:absolute;top:0;bottom:0;right:0;width:calc((100% - 280px) * 0.42);}/*!sc*/
+@media print,screen and (max-width: 75rem){.gXxLqT{display:none;}}/*!sc*/
+data-styled.g135[id="sc-emEvRt"]{content:"gXxLqT,"}/*!sc*/
+.ijJYzO{padding:5px 0;}/*!sc*/
+data-styled.g136[id="sc-kkjMEg"]{content:"ijJYzO,"}/*!sc*/
+.dDJODI{width:calc(100% - 40px);box-sizing:border-box;margin:0 20px;padding:5px 10px 5px 20px;border:0;border-bottom:1px solid #e1e1e1;font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:bold;font-size:13px;color:#374151;background-color:transparent;outline:none;}/*!sc*/
+data-styled.g137[id="sc-cMlaQv"]{content:"dDJODI,"}/*!sc*/
+.dnoRba{position:absolute;left:20px;height:1.8em;width:0.9em;}/*!sc*/
+.dnoRba path{fill:#374151;}/*!sc*/
+data-styled.g138[id="sc-iJQrDi"]{content:"dnoRba,"}/*!sc*/
+</style>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700|Roboto:300,400,700" rel="stylesheet">
+</head>
+
+<body>
+  
+      <div id="redoc"><link rel="preload" as="image" href="https://redocly.github.io/redoc/logo.png"/><div class="sc-dxnOzf gNyqUM redoc-wrap"><div class="sc-eXHjA-d faEUyn menu-content" style="top:0px;height:calc(100vh - 0px)"><div class="sc-dsInJB iNeZQZ"><img src="https://redocly.github.io/redoc/logo.png" alt="Blog API" class="sc-fGjrns crZpxP"/></div><div role="search" class="sc-kkjMEg ijJYzO"><svg class="sc-iJQrDi dnoRba search-icon" version="1.1" viewBox="0 0 1000 1000" x="0px" xmlns="http://www.w3.org/2000/svg" y="0px"><path d="M968.2,849.4L667.3,549c83.9-136.5,66.7-317.4-51.7-435.6C477.1-25,252.5-25,113.9,113.4c-138.5,138.3-138.5,362.6,0,501C219.2,730.1,413.2,743,547.6,666.5l301.9,301.4c43.6,43.6,76.9,14.9,104.2-12.4C981,928.3,1011.8,893,968.2,849.4z M524.5,522c-88.9,88.7-233,88.7-321.8,0c-88.9-88.7-88.9-232.6,0-321.3c88.9-88.7,233-88.7,321.8,0C613.4,289.4,613.4,433.3,524.5,522z"></path></svg><input placeholder="Search..." aria-label="Search" type="text" class="sc-cMlaQv dDJODI search-input" value=""/></div><div class="sc-kMrHXi bNwKoT scrollbar-container undefined"><ul role="menu" class="sc-imaUOy fpIsZT"><li tabindex="0" depth="1" data-item-id="section/Getting-started" role="menuitem" aria-label="Getting started" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Getting started" class="sc-eIrltV jZTjzp">Getting started</span></label></li><li tabindex="0" depth="0" data-item-id="group/Get-started" role="menuitem" aria-label="Get started" aria-expanded="true" class="sc-vjKnv hNQAEn"><label class="sc-bjMMwc gHsHXM -depth0"><span width="calc(100% - 38px)" title="Get started" class="sc-eIrltV jZTjzp">Get started</span></label><ul class="sc-imaUOy fpIsZT"><li tabindex="0" depth="1" data-item-id="tag/Introduction" role="menuitem" aria-label="Introduction" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Introduction" class="sc-eIrltV jZTjzp">Introduction</span></label></li><li tabindex="0" depth="1" data-item-id="tag/API-Overview" role="menuitem" aria-label="API Overview" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="API Overview" class="sc-eIrltV jZTjzp">API Overview</span></label></li><li tabindex="0" depth="1" data-item-id="tag/Authentication" role="menuitem" aria-label="Authentication" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Authentication" class="sc-eIrltV jZTjzp">Authentication</span></label></li><li tabindex="0" depth="1" data-item-id="tag/Rate-Limits" role="menuitem" aria-label="Rate Limits" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Rate Limits" class="sc-eIrltV jZTjzp">Rate Limits</span></label></li><li tabindex="0" depth="1" data-item-id="tag/Usage-Policies" role="menuitem" aria-label="Usage Policies" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Usage Policies" class="sc-eIrltV jZTjzp">Usage Policies</span></label></li><li tabindex="0" depth="1" data-item-id="tag/Error-Handling" role="menuitem" aria-label="Error Handling" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Error Handling" class="sc-eIrltV jZTjzp">Error Handling</span></label></li><li tabindex="0" depth="1" data-item-id="tag/Data-Model" role="menuitem" aria-label="Data Model" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Data Model" class="sc-eIrltV jZTjzp">Data Model</span></label></li><li tabindex="0" depth="1" data-item-id="tag/Versioning" role="menuitem" aria-label="Versioning" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Versioning" class="sc-eIrltV jZTjzp">Versioning</span></label></li><li tabindex="0" depth="1" data-item-id="tag/Use-Cases-and-Examples" role="menuitem" aria-label="Use Cases &amp; Examples" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Use Cases &amp; Examples" class="sc-eIrltV jZTjzp">Use Cases &amp; Examples</span></label></li></ul></li><li tabindex="0" depth="0" data-item-id="group/APIs" role="menuitem" aria-label="APIs" aria-expanded="true" class="sc-vjKnv hNQAEn"><label class="sc-bjMMwc gHsHXM -depth0"><span width="calc(100% - 38px)" title="APIs" class="sc-eIrltV jZTjzp">APIs</span></label><ul class="sc-imaUOy fpIsZT"><li tabindex="0" depth="1" data-item-id="tag/Posts" role="menuitem" aria-label="Posts" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bYChVb -depth1"><span width="calc(100% - 38px)" title="Posts" class="sc-eIrltV jZTjzp">Posts</span><svg class="sc-fbJfz cNCXIL" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></label><ul class="sc-imaUOy cjNZVC"><li tabindex="0" depth="2" data-item-id="tag/Posts/operation/listPosts" role="menuitem" aria-label="Retrieve a list of posts" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bQPfsZ -depth2"><span type="get" class="sc-YtoFD fBbrZC operation-type get">get</span><span tabindex="0" width="calc(100% - 38px)" class="sc-eIrltV jZTjzp">Retrieve a list of posts</span></label></li><li tabindex="0" depth="2" data-item-id="tag/Posts/operation/getPost" role="menuitem" aria-label="Retrieve a post by ID" aria-expanded="false" class="sc-vjKnv cVgssJ"><label class="sc-bjMMwc bQPfsZ -depth2"><span type="get" class="sc-YtoFD fBbrZC operation-type get">get</span><span tabindex="0" width="calc(100% - 38px)" class="sc-eIrltV jZTjzp">Retrieve a post by ID</span></label></li></ul></li></ul></li></ul><div class="sc-hAYhfO dJoFUJ"><a target="_blank" rel="noopener noreferrer" href="https://redocly.com/redoc/">API docs by Redocly</a></div></div></div><div class="sc-kVmAmQ DMiJL"><div class="sc-iqavZh jwdNLY"><svg class="" style="transform:translate(2px, -4px) rotate(180deg);transition:transform 0.2s ease" viewBox="0 0 926.23699 573.74994" version="1.1" x="0px" y="0px" width="15" height="15"><g transform="translate(904.92214,-879.1482)"><path d="
+          m -673.67664,1221.6502 -231.2455,-231.24803 55.6165,
+          -55.627 c 30.5891,-30.59485 56.1806,-55.627 56.8701,-55.627 0.6894,
+          0 79.8637,78.60862 175.9427,174.68583 l 174.6892,174.6858 174.6892,
+          -174.6858 c 96.079,-96.07721 175.253196,-174.68583 175.942696,
+          -174.68583 0.6895,0 26.281,25.03215 56.8701,
+          55.627 l 55.6165,55.627 -231.245496,231.24803 c -127.185,127.1864
+          -231.5279,231.248 -231.873,231.248 -0.3451,0 -104.688,
+          -104.0616 -231.873,-231.248 z
+        " fill="currentColor"></path></g></svg><svg class="" style="transform:translate(2px, 4px);transition:transform 0.2s ease" viewBox="0 0 926.23699 573.74994" version="1.1" x="0px" y="0px" width="15" height="15"><g transform="translate(904.92214,-879.1482)"><path d="
+          m -673.67664,1221.6502 -231.2455,-231.24803 55.6165,
+          -55.627 c 30.5891,-30.59485 56.1806,-55.627 56.8701,-55.627 0.6894,
+          0 79.8637,78.60862 175.9427,174.68583 l 174.6892,174.6858 174.6892,
+          -174.6858 c 96.079,-96.07721 175.253196,-174.68583 175.942696,
+          -174.68583 0.6895,0 26.281,25.03215 56.8701,
+          55.627 l 55.6165,55.627 -231.245496,231.24803 c -127.185,127.1864
+          -231.5279,231.248 -231.873,231.248 -0.3451,0 -104.688,
+          -104.0616 -231.873,-231.248 z
+        " fill="currentColor"></path></g></svg></div></div><div class="sc-juTflS hsrZcq api-content"><div class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs api-info"><h1 class="sc-fsQipe sc-crPCXn FPlAr bSStQp">Blog API<!-- --> <span>(<!-- -->1.0.0<!-- -->)</span></h1><p>Download OpenAPI specification<!-- -->:</p><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU"><div class="sc-gHbYXW gUaytm"><div class="sc-etAVuf cNLDQk"><span class="sc-bqWVmJ dfuuzt">API Support<!-- -->:<!-- --> <a href="mailto:support@example.com">support@example.com</a></span> <!-- --> <span class="sc-bqWVmJ dfuuzt">License:<!-- --> <a href="https://opensource.org/licenses/MIT">MIT</a></span> </div></div></div><div data-role="redoc-summary" html="" class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU"></div><div data-role="redoc-description" html="&lt;p&gt;REST API for managing and reading blog posts.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU"><p>REST API for managing and reading blog posts.</p>
+</div></div></div></div><div id="section/Getting-started" data-section-id="section/Getting-started" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-jsMahD coRuzE"><a class="sc-csCMJq jSIqAu" href="#section/Getting-started" aria-label="section/Getting-started"></a>Getting started</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;All endpoints return JSON. Published posts are exposed through the public API;
+draft posts are excluded from list and detail responses unless noted otherwise.&lt;/p&gt;
+"><p>All endpoints return JSON. Published posts are exposed through the public API;
+draft posts are excluded from list and detail responses unless noted otherwise.</p>
+</div></div></div><div id="tag/Introduction" data-section-id="tag/Introduction" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Introduction" aria-label="tag/Introduction"></a>Introduction</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;Overview of the Blog API and how to use it.&lt;/p&gt;
+"><p>Overview of the Blog API and how to use it.</p>
+</div></div></div><div id="tag/API-Overview" data-section-id="tag/API-Overview" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/API-Overview" aria-label="tag/API-Overview"></a>API Overview</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;Base URLs, content types, and response formats.&lt;/p&gt;
+"><p>Base URLs, content types, and response formats.</p>
+</div></div></div><div id="tag/Authentication" data-section-id="tag/Authentication" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Authentication" aria-label="tag/Authentication"></a>Authentication</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;How to authenticate requests (when enabled).&lt;/p&gt;
+"><p>How to authenticate requests (when enabled).</p>
+</div></div></div><div id="tag/Rate-Limits" data-section-id="tag/Rate-Limits" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Rate-Limits" aria-label="tag/Rate-Limits"></a>Rate Limits</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;Request quotas and throttling behavior.&lt;/p&gt;
+"><p>Request quotas and throttling behavior.</p>
+</div></div></div><div id="tag/Usage-Policies" data-section-id="tag/Usage-Policies" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Usage-Policies" aria-label="tag/Usage-Policies"></a>Usage Policies</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;Fair use and acceptable use guidelines.&lt;/p&gt;
+"><p>Fair use and acceptable use guidelines.</p>
+</div></div></div><div id="tag/Error-Handling" data-section-id="tag/Error-Handling" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Error-Handling" aria-label="tag/Error-Handling"></a>Error Handling</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;Standard error formats and HTTP status codes.&lt;/p&gt;
+"><p>Standard error formats and HTTP status codes.</p>
+</div></div></div><div id="tag/Data-Model" data-section-id="tag/Data-Model" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Data-Model" aria-label="tag/Data-Model"></a>Data Model</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;Core entities and field definitions.&lt;/p&gt;
+"><p>Core entities and field definitions.</p>
+</div></div></div><div id="tag/Versioning" data-section-id="tag/Versioning" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Versioning" aria-label="tag/Versioning"></a>Versioning</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;API version strategy and changelog.&lt;/p&gt;
+"><p>API version strategy and changelog.</p>
+</div></div></div><div id="tag/Use-Cases-and-Examples" data-section-id="tag/Use-Cases-and-Examples" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Use-Cases-and-Examples" aria-label="tag/Use-Cases-and-Examples"></a>Use Cases &amp; Examples</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;Common integration patterns and tutorials.&lt;/p&gt;
+"><p>Common integration patterns and tutorials.</p>
+</div></div></div><div id="tag/Posts" data-section-id="tag/Posts" class="sc-eDDNvO eTiIZG"><div class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Posts" aria-label="tag/Posts"></a>Posts</h2></div></div><div class="sc-hLseeT jPAUrk"><div class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU redoc-markdown " html="&lt;p&gt;Blog posts represent articles with a title, slug, body, status, and publish date.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Operations&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Method&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;GET&lt;/td&gt;
+&lt;td&gt;Retrieve a list of posts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GET&lt;/td&gt;
+&lt;td&gt;Retrieve a single post by ID&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+"><p>Blog posts represent articles with a title, slug, body, status, and publish date.</p>
+<p><strong>Operations</strong></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td>Retrieve a list of posts</td>
+</tr>
+<tr>
+<td>GET</td>
+<td>Retrieve a single post by ID</td>
+</tr>
+</tbody></table>
+</div></div></div><div id="tag/Posts/operation/listPosts" data-section-id="tag/Posts/operation/listPosts" class="sc-eDDNvO iUTsUN"><div data-section-id="operation/listPosts" id="operation/listPosts" class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Posts/operation/listPosts" aria-label="tag/Posts/operation/listPosts"></a>Retrieve a list of posts<!-- --> </h2><div class="sc-iERabE dUdgLx"><div html="&lt;p&gt;Returns all blog posts in the database as a JSON array wrapped in a &lt;code&gt;posts&lt;/code&gt; key.&lt;/p&gt;
+&lt;p&gt;Only published posts should be returned in production configurations; the current
+implementation returns every post for learning purposes.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU"><p>Returns all blog posts in the database as a JSON array wrapped in a <code>posts</code> key.</p>
+<p>Only published posts should be returned in production configurations; the current
+implementation returns every post for learning purposes.</p>
+</div></div><div class="sc-ftWlEC pzAgN"><div class="sc-cYRmzp kuPPCO"><h5 class="sc-irTswZ sc-jOQpHb fA-dGxt qtYpT">Authorizations:</h5><svg class="sc-fbJfz eiOVYa" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></div><div class="sc-jTsRVM gZngKQ"><span class="sc-dskThK cWReYj"><span class="sc-hNeXkj fDVKmT"><i>ApiKeyAuth</i></span></span></div></div><div><h3 class="sc-fJjTez hsJdXF">Responses</h3><div><button class="sc-caslwi ciPgeM" aria-expanded="true"><svg class="sc-fbJfz jBCGvq" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg><strong class="sc-fYaxgW jJkGwY">200<!-- --> </strong><div html="&lt;p&gt;Successful response&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Successful response</p>
+</div></button><div class="sc-hlindU iODxiF"><h5 class="sc-irTswZ fA-dGxt">Response Schema: <span class="sc-gXSCqT bzXJk">application/json</span></h5><table class="sc-hIqOWV dybric"><tbody><tr class="last "><td class="sc-hAtEya sc-fGFwA-d sc-jhSXcs ejKudX eIujjv bXwTFl" kind="field" title="posts"><span class="sc-ieZDjf gDiaZF"></span><button aria-label="expand posts"><span class="property-name">posts</span><svg class="sc-fbJfz RFJtd" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></button><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF">Array of </span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">objects</span><span class="sc-gUrTyB sc-jfSnVt bPAaet kEFcTG"> (<!-- -->Post<!-- -->) </span></div> <div><div html="" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"></div></div></div></td></tr><tr><td colSpan="2" class="sc-hAtEya sc-fmSAUj ejKudX dgTzmc"><div class="sc-dKfzgG fJpWlt"><div><div class="sc-bALXmJ TDaVe"> Array </div><div class="sc-jPYHJF duyshr"><table class="sc-hIqOWV dybric"><tbody><tr class=""><td kind="field" title="title" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">title</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span><span> <span class="sc-gUrTyB sc-cmEaii bPAaet hGGzvN"> <!-- -->[ 1 .. 200 ] characters<!-- --> </span></span></div> <div><div html="&lt;p&gt;Human-readable title of the post.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Human-readable title of the post.</p>
+</div></div></div></td></tr><tr class=""><td kind="field" title="slug" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">slug</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span><span> <span class="sc-gUrTyB sc-cmEaii bPAaet hGGzvN"> <!-- -->&lt;= 200 characters<!-- --> </span></span></div> <div><div html="&lt;p&gt;URL-safe unique identifier.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>URL-safe unique identifier.</p>
+</div></div></div></td></tr><tr class=""><td kind="field" title="body" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">body</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span></div> <div><div html="&lt;p&gt;Full article content (Markdown or plain text).&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Full article content (Markdown or plain text).</p>
+</div></div></div></td></tr><tr class=""><td kind="field" title="status" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">status</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span></div><div><div class="sc-iKGpAq sc-cCYyou sc-fYdXmo dXXcln cYRnWU jvYFSK"><table><thead><tr><th><span class="sc-gUrTyB bPAaet"> <!-- -->Enum</span> </th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>DF</td><td><div html="&lt;p&gt;Draft&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Draft</p>
+</div></td></tr><tr><td>PB</td><td><div html="&lt;p&gt;Published&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Published</p>
+</div></td></tr></tbody></table></div></div> <div><div html="&lt;p&gt;Publication status code.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Publication status code.</p>
+</div></div></div></td></tr><tr class="last "><td kind="field" title="publish" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">publish</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ"> <!-- -->&lt;<!-- -->date-time<!-- -->&gt;<!-- --> </span></div> <div><div html="&lt;p&gt;Scheduled or actual publish timestamp (ISO 8601).&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Scheduled or actual publish timestamp (ISO 8601).</p>
+</div></div></div></td></tr></tbody></table></div><div class="sc-ivnCJg jMuXGP"></div></div></div></td></tr></tbody></table></div></div><div><button class="sc-caslwi VEllf"><svg class="sc-fbJfz eCrrZv" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg><strong class="sc-fYaxgW jJkGwY">500<!-- --> </strong><div html="&lt;p&gt;Internal server error&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Internal server error</p>
+</div></button></div></div></div><div class="sc-jTrPJt sc-gLDzao hkYllW eGDAHi"><div class="sc-fYzRkH dHdMVa"><button class="sc-jYvNnh brdqMn"><span type="get" class="sc-eGFuAY dUAhlZ http-verb get">get</span><span class="sc-GJyyy dkiPkt">/blog/</span><svg class="sc-fbJfz ivEQut" style="margin-right:-25px" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></button><div aria-hidden="true" class="sc-fnxdBX dplsyJ"><div class="sc-llcuoK cNCbuV"><div html="&lt;p&gt;Local development&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Local development</p>
+</div><div tabindex="0" role="button"><div class="sc-jnsZEx grUGKO"><span>http://127.0.0.1:8000</span>/blog/</div></div></div></div></div><div><h3 class="sc-kFuwaQ jnShvT"> <!-- -->Request samples<!-- --> </h3><div class="sc-cyRfQY nLYBH" data-rttabs="true"><ul class="react-tabs__tab-list" role="tablist"><li class="react-tabs__tab react-tabs__tab--selected" role="tab" id="tab_R_2abdq_0" aria-selected="true" aria-disabled="false" aria-controls="panel_R_2abdq_0" tabindex="0" data-rttab="true">curl</li><li class="react-tabs__tab" role="tab" id="tab_R_2abdq_1" aria-selected="false" aria-disabled="false" aria-controls="panel_R_2abdq_1" data-rttab="true">JavaScript</li><li class="react-tabs__tab" role="tab" id="tab_R_2abdq_2" aria-selected="false" aria-disabled="false" aria-controls="panel_R_2abdq_2" data-rttab="true">Python</li></ul><div class="react-tabs__tab-panel react-tabs__tab-panel--selected" role="tabpanel" id="panel_R_2abdq_0" aria-labelledby="tab_R_2abdq_0"><div class="sc-eACynQ bjdVtO"><div class="sc-gjTGSz hZYZKU"><button><div class="sc-jegxcw fJsoyS">Copy</div></button></div><pre class="sc-iKGpAq sc-bZPPFZ dXXcln esgGfw">curl <span class="token operator">-</span>X GET <span class="token string">"http://127.0.0.1:8000/blog/"</span> \
+  <span class="token operator">-</span>H <span class="token string">"Accept: application/json"</span> \
+  <span class="token operator">-</span>H <span class="token string">"X-API-Key: YOUR_API_KEY"</span>
+</pre></div></div><div class="react-tabs__tab-panel" role="tabpanel" id="panel_R_2abdq_1" aria-labelledby="tab_R_2abdq_1"></div><div class="react-tabs__tab-panel" role="tabpanel" id="panel_R_2abdq_2" aria-labelledby="tab_R_2abdq_2"></div></div></div><div><h3 class="sc-kFuwaQ jnShvT"> <!-- -->Response samples<!-- --> </h3><div class="sc-cyRfQY nLYBH" data-rttabs="true"><ul class="react-tabs__tab-list" role="tablist"><li class="tab-success react-tabs__tab--selected" role="tab" id="tab_R_2ebdq_0" aria-selected="true" aria-disabled="false" aria-controls="panel_R_2ebdq_0" tabindex="0" data-rttab="true">200</li><li class="tab-error" role="tab" id="tab_R_2ebdq_1" aria-selected="false" aria-disabled="false" aria-controls="panel_R_2ebdq_1" data-rttab="true">500</li></ul><div class="react-tabs__tab-panel react-tabs__tab-panel--selected" role="tabpanel" id="panel_R_2ebdq_0" aria-labelledby="tab_R_2ebdq_0"><div><div class="sc-cPlDXk gpxHhK"><span class="sc-bCDidX jYskbg">Content type</span><div class="sc-dQelHO ftdJDo">application/json</div></div><div class="sc-hVkBjf ksuOBo"><div class="sc-cRZddz iLjyyA"><div class="sc-gjTGSz hZYZKU"><button><div class="sc-jegxcw fJsoyS">Copy</div></button><button> Expand all </button><button> Collapse all </button></div><div tabindex="0" class="sc-iKGpAq dXXcln sc-jMAIzW jKIGwd"><div class="redoc-json"><code><button class="collapser" aria-label="collapse"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable "><span class="property token string">"posts"</span>: <button class="collapser" aria-label="collapse"></button><span class="token punctuation">[</span><span class="ellipsis"></span><ul class="array collapsible"><li><div class="hoverable collapsed"><button class="collapser" aria-label="expand"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable collapsed"><span class="property token string">"title"</span>: <span class="token string">&quot;First post&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"slug"</span>: <span class="token string">&quot;first-post&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"body"</span>: <span class="token string">&quot;Hello, world.&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"status"</span>: <span class="token string">&quot;PB&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"publish"</span>: <span class="token string">&quot;2026-05-01T12:00:00Z&quot;</span></div></li></ul><span class="token punctuation">}</span>,</div></li><li><div class="hoverable collapsed"><button class="collapser" aria-label="expand"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable collapsed"><span class="property token string">"title"</span>: <span class="token string">&quot;Second post&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"slug"</span>: <span class="token string">&quot;second-post&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"body"</span>: <span class="token string">&quot;Another article.&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"status"</span>: <span class="token string">&quot;PB&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable collapsed"><span class="property token string">"publish"</span>: <span class="token string">&quot;2026-05-10T09:30:00Z&quot;</span></div></li></ul><span class="token punctuation">}</span></div></li></ul><span class="token punctuation">]</span></div></li></ul><span class="token punctuation">}</span></code></div></div></div></div></div></div><div class="react-tabs__tab-panel" role="tabpanel" id="panel_R_2ebdq_1" aria-labelledby="tab_R_2ebdq_1"></div></div></div></div></div></div><div id="tag/Posts/operation/getPost" data-section-id="tag/Posts/operation/getPost" class="sc-eDDNvO iUTsUN"><div data-section-id="operation/getPost" id="operation/getPost" class="sc-iAEyYj cmAaWK"><div class="sc-hLseeT iPOPQs"><h2 class="sc-qRumy fSrMkF"><a class="sc-csCMJq jSIqAu" href="#tag/Posts/operation/getPost" aria-label="tag/Posts/operation/getPost"></a>Retrieve a post by ID<!-- --> </h2><div class="sc-iERabE dUdgLx"><div html="&lt;p&gt;Returns a single published post by numeric ID.&lt;/p&gt;
+&lt;p&gt;Returns &lt;strong&gt;404&lt;/strong&gt; if the post does not exist or is not published.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln cYRnWU"><p>Returns a single published post by numeric ID.</p>
+<p>Returns <strong>404</strong> if the post does not exist or is not published.</p>
+</div></div><div class="sc-ftWlEC pzAgN"><div class="sc-cYRmzp kuPPCO"><h5 class="sc-irTswZ sc-jOQpHb fA-dGxt qtYpT">Authorizations:</h5><svg class="sc-fbJfz eiOVYa" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></div><div class="sc-jTsRVM gZngKQ"><span class="sc-dskThK cWReYj"><span class="sc-hNeXkj fDVKmT"><i>ApiKeyAuth</i></span></span></div></div><div><h5 class="sc-irTswZ fA-dGxt">path<!-- --> Parameters</h5><table class="sc-hIqOWV dybric"><tbody><tr class="last "><td kind="field" title="id" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">id</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">integer</span><span> <span class="sc-gUrTyB sc-cmEaii bPAaet hGGzvN"> <!-- -->&gt;= 1<!-- --> </span></span></div> <div><span class="sc-gUrTyB bPAaet"> <!-- -->Example:<!-- --> </span> <span class="sc-gUrTyB sc-ldFCYc bPAaet eShQxX">1</span></div><div><div html="&lt;p&gt;Unique numeric identifier of the post.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Unique numeric identifier of the post.</p>
+</div></div></div></td></tr></tbody></table></div><div><h3 class="sc-fJjTez hsJdXF">Responses</h3><div><button class="sc-caslwi ciPgeM" aria-expanded="true"><svg class="sc-fbJfz jBCGvq" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg><strong class="sc-fYaxgW jJkGwY">200<!-- --> </strong><div html="&lt;p&gt;Successful response&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Successful response</p>
+</div></button><div class="sc-hlindU iODxiF"><h5 class="sc-irTswZ fA-dGxt">Response Schema: <span class="sc-gXSCqT bzXJk">application/json</span></h5><table class="sc-hIqOWV dybric"><tbody><tr class=""><td kind="field" title="title" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">title</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span><span> <span class="sc-gUrTyB sc-cmEaii bPAaet hGGzvN"> <!-- -->[ 1 .. 200 ] characters<!-- --> </span></span></div> <div><div html="&lt;p&gt;Human-readable title of the post.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Human-readable title of the post.</p>
+</div></div></div></td></tr><tr class=""><td kind="field" title="slug" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">slug</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span><span> <span class="sc-gUrTyB sc-cmEaii bPAaet hGGzvN"> <!-- -->&lt;= 200 characters<!-- --> </span></span></div> <div><div html="&lt;p&gt;URL-safe unique identifier.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>URL-safe unique identifier.</p>
+</div></div></div></td></tr><tr class=""><td kind="field" title="body" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">body</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span></div> <div><div html="&lt;p&gt;Full article content (Markdown or plain text).&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Full article content (Markdown or plain text).</p>
+</div></div></div></td></tr><tr class=""><td kind="field" title="status" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">status</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span></div><div><div class="sc-iKGpAq sc-cCYyou sc-fYdXmo dXXcln cYRnWU jvYFSK"><table><thead><tr><th><span class="sc-gUrTyB bPAaet"> <!-- -->Enum</span> </th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>DF</td><td><div html="&lt;p&gt;Draft&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Draft</p>
+</div></td></tr><tr><td>PB</td><td><div html="&lt;p&gt;Published&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Published</p>
+</div></td></tr></tbody></table></div></div> <div><div html="&lt;p&gt;Publication status code.&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Publication status code.</p>
+</div></div></div></td></tr><tr class="last "><td kind="field" title="publish" class="sc-hAtEya sc-fGFwA-d ejKudX eIujjv"><span class="sc-ieZDjf gDiaZF"></span><span class="property-name">publish</span><div class="sc-gUrTyB sc-eKYjSU bPAaet bgtVNx">required</div></td><td class="sc-blLsxE eFbtcu"><div><div><span class="sc-gUrTyB sc-kZGvTq bPAaet UMvzF"></span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ">string</span><span class="sc-gUrTyB sc-iMfspz bPAaet fEQrHJ"> <!-- -->&lt;<!-- -->date-time<!-- -->&gt;<!-- --> </span></div> <div><div html="&lt;p&gt;Scheduled or actual publish timestamp (ISO 8601).&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Scheduled or actual publish timestamp (ISO 8601).</p>
+</div></div></div></td></tr></tbody></table></div></div><div><button class="sc-caslwi VEllf"><svg class="sc-fbJfz eCrrZv" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg><strong class="sc-fYaxgW jJkGwY">404<!-- --> </strong><div html="&lt;p&gt;Resource not found&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Resource not found</p>
+</div></button></div><div><button class="sc-caslwi VEllf"><svg class="sc-fbJfz eCrrZv" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg><strong class="sc-fYaxgW jJkGwY">500<!-- --> </strong><div html="&lt;p&gt;Internal server error&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou sc-cjERFZ dXXcln jVUUoi dkmSdy"><p>Internal server error</p>
+</div></button></div></div></div><div class="sc-jTrPJt sc-gLDzao hkYllW eGDAHi"><div class="sc-fYzRkH dHdMVa"><button class="sc-jYvNnh brdqMn"><span type="get" class="sc-eGFuAY dUAhlZ http-verb get">get</span><span class="sc-GJyyy dkiPkt">/blog/{id}/</span><svg class="sc-fbJfz ivEQut" style="margin-right:-25px" version="1.1" viewBox="0 0 24 24" x="0" xmlns="http://www.w3.org/2000/svg" y="0" aria-hidden="true"><polygon points="17.3 8.3 12 13.6 6.7 8.3 5.3 9.7 12 16.4 18.7 9.7 "></polygon></svg></button><div aria-hidden="true" class="sc-fnxdBX dplsyJ"><div class="sc-llcuoK cNCbuV"><div html="&lt;p&gt;Local development&lt;/p&gt;
+" class="sc-iKGpAq sc-cCYyou dXXcln dlhwia"><p>Local development</p>
+</div><div tabindex="0" role="button"><div class="sc-jnsZEx grUGKO"><span>http://127.0.0.1:8000</span>/blog/{id}/</div></div></div></div></div><div><h3 class="sc-kFuwaQ jnShvT"> <!-- -->Request samples<!-- --> </h3><div class="sc-cyRfQY nLYBH" data-rttabs="true"><ul class="react-tabs__tab-list" role="tablist"><li class="react-tabs__tab react-tabs__tab--selected" role="tab" id="tab_R_2addq_0" aria-selected="true" aria-disabled="false" aria-controls="panel_R_2addq_0" tabindex="0" data-rttab="true">curl</li></ul><div class="react-tabs__tab-panel react-tabs__tab-panel--selected" role="tabpanel" id="panel_R_2addq_0" aria-labelledby="tab_R_2addq_0"><div class="sc-eACynQ bjdVtO"><div class="sc-gjTGSz hZYZKU"><button><div class="sc-jegxcw fJsoyS">Copy</div></button></div><pre class="sc-iKGpAq sc-bZPPFZ dXXcln esgGfw">curl <span class="token operator">-</span>X GET <span class="token string">"http://127.0.0.1:8000/blog/1/"</span> \
+  <span class="token operator">-</span>H <span class="token string">"Accept: application/json"</span> \
+  <span class="token operator">-</span>H <span class="token string">"X-API-Key: YOUR_API_KEY"</span>
+</pre></div></div></div></div><div><h3 class="sc-kFuwaQ jnShvT"> <!-- -->Response samples<!-- --> </h3><div class="sc-cyRfQY nLYBH" data-rttabs="true"><ul class="react-tabs__tab-list" role="tablist"><li class="tab-success react-tabs__tab--selected" role="tab" id="tab_R_2eddq_0" aria-selected="true" aria-disabled="false" aria-controls="panel_R_2eddq_0" tabindex="0" data-rttab="true">200</li><li class="tab-error" role="tab" id="tab_R_2eddq_1" aria-selected="false" aria-disabled="false" aria-controls="panel_R_2eddq_1" data-rttab="true">404</li><li class="tab-error" role="tab" id="tab_R_2eddq_2" aria-selected="false" aria-disabled="false" aria-controls="panel_R_2eddq_2" data-rttab="true">500</li></ul><div class="react-tabs__tab-panel react-tabs__tab-panel--selected" role="tabpanel" id="panel_R_2eddq_0" aria-labelledby="tab_R_2eddq_0"><div><div class="sc-cPlDXk gpxHhK"><span class="sc-bCDidX jYskbg">Content type</span><div class="sc-dQelHO ftdJDo">application/json</div></div><div class="sc-hVkBjf ksuOBo"><div class="sc-cRZddz iLjyyA"><div class="sc-gjTGSz hZYZKU"><button><div class="sc-jegxcw fJsoyS">Copy</div></button></div><div tabindex="0" class="sc-iKGpAq dXXcln sc-jMAIzW jKIGwd"><div class="redoc-json"><code><button class="collapser" aria-label="collapse"></button><span class="token punctuation">{</span><span class="ellipsis"></span><ul class="obj collapsible"><li><div class="hoverable "><span class="property token string">"title"</span>: <span class="token string">&quot;First post&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"slug"</span>: <span class="token string">&quot;first-post&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"body"</span>: <span class="token string">&quot;Hello, world.&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"status"</span>: <span class="token string">&quot;PB&quot;</span><span class="token punctuation">,</span></div></li><li><div class="hoverable "><span class="property token string">"publish"</span>: <span class="token string">&quot;2026-05-01T12:00:00Z&quot;</span></div></li></ul><span class="token punctuation">}</span></code></div></div></div></div></div></div><div class="react-tabs__tab-panel" role="tabpanel" id="panel_R_2eddq_1" aria-labelledby="tab_R_2eddq_1"></div><div class="react-tabs__tab-panel" role="tabpanel" id="panel_R_2eddq_2" aria-labelledby="tab_R_2eddq_2"></div></div></div></div></div></div></div><div class="sc-emEvRt gXxLqT"></div></div></div>
+      <script>
+      const __redoc_state = {"menu":{"activeItemIdx":-1},"spec":{"data":{"openapi":"3.1.0","info":{"title":"Blog API","version":"1.0.0","description":"REST API for managing and reading blog posts.\n\n## Getting started\n\nAll endpoints return JSON. Published posts are exposed through the public API;\ndraft posts are excluded from list and detail responses unless noted otherwise.\n","contact":{"name":"API Support","email":"support@example.com"},"license":{"name":"MIT","url":"https://opensource.org/licenses/MIT"},"x-logo":{"url":"https://redocly.github.io/redoc/logo.png","altText":"Blog API"}},"servers":[{"url":"http://127.0.0.1:8000","description":"Local development"}],"tags":[{"name":"Introduction","description":"Overview of the Blog API and how to use it."},{"name":"API Overview","description":"Base URLs, content types, and response formats."},{"name":"Authentication","description":"How to authenticate requests (when enabled)."},{"name":"Rate Limits","description":"Request quotas and throttling behavior."},{"name":"Error Handling","description":"Standard error formats and HTTP status codes."},{"name":"Data Model","description":"Core entities and field definitions."},{"name":"Versioning","description":"API version strategy and changelog."},{"name":"Usage Policies","description":"Fair use and acceptable use guidelines."},{"name":"Use Cases & Examples","description":"Common integration patterns and tutorials."},{"name":"Posts","description":"Blog posts represent articles with a title, slug, body, status, and publish date.\n\n**Operations**\n\n| Method | Description |\n|--------|-------------|\n| GET | Retrieve a list of posts |\n| GET | Retrieve a single post by ID |\n"}],"x-tagGroups":[{"name":"Get started","tags":["Introduction","API Overview","Authentication","Rate Limits","Usage Policies","Error Handling","Data Model","Versioning","Use Cases & Examples"]},{"name":"APIs","tags":["Posts"]}],"paths":{"/blog/":{"get":{"operationId":"listPosts","tags":["Posts"],"summary":"Retrieve a list of posts","description":"Returns all blog posts in the database as a JSON array wrapped in a `posts` key.\n\nOnly published posts should be returned in production configurations; the current\nimplementation returns every post for learning purposes.\n","security":[{"ApiKeyAuth":[]}],"responses":{"200":{"description":"Successful response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/PostListResponse"},"examples":{"default":{"summary":"List of posts","value":{"posts":[{"title":"First post","slug":"first-post","body":"Hello, world.","status":"PB","publish":"2026-05-01T12:00:00Z"},{"title":"Second post","slug":"second-post","body":"Another article.","status":"PB","publish":"2026-05-10T09:30:00Z"}]}}}}}},"500":{"$ref":"#/components/responses/ServerError"}},"x-codeSamples":[{"lang":"curl","source":"curl -X GET \"http://127.0.0.1:8000/blog/\" \\\n  -H \"Accept: application/json\" \\\n  -H \"X-API-Key: YOUR_API_KEY\"\n"},{"lang":"JavaScript","source":"const response = await fetch(\"http://127.0.0.1:8000/blog/\", {\n  headers: { Accept: \"application/json\", \"X-API-Key\": \"YOUR_API_KEY\" },\n});\nconst data = await response.json();\nconsole.log(data.posts);\n"},{"lang":"Python","source":"import requests\n\nresponse = requests.get(\n    \"http://127.0.0.1:8000/blog/\",\n    headers={\"Accept\": \"application/json\", \"X-API-Key\": \"YOUR_API_KEY\"},\n)\nprint(response.json()[\"posts\"])\n"}]}},"/blog/{id}/":{"get":{"operationId":"getPost","tags":["Posts"],"summary":"Retrieve a post by ID","description":"Returns a single published post by numeric ID.\n\nReturns **404** if the post does not exist or is not published.\n","security":[{"ApiKeyAuth":[]}],"parameters":[{"name":"id","in":"path","required":true,"description":"Unique numeric identifier of the post.","schema":{"type":"integer","minimum":1,"example":1}}],"responses":{"200":{"description":"Successful response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Post"},"examples":{"default":{"summary":"Single post","value":{"title":"First post","slug":"first-post","body":"Hello, world.","status":"PB","publish":"2026-05-01T12:00:00Z"}}}}}},"404":{"$ref":"#/components/responses/NotFound"},"500":{"$ref":"#/components/responses/ServerError"}},"x-codeSamples":[{"lang":"curl","source":"curl -X GET \"http://127.0.0.1:8000/blog/1/\" \\\n  -H \"Accept: application/json\" \\\n  -H \"X-API-Key: YOUR_API_KEY\"\n"}]}}},"components":{"securitySchemes":{"ApiKeyAuth":{"type":"apiKey","in":"header","name":"X-API-Key","description":"API key passed in the `X-API-Key` header."}},"schemas":{"Post":{"type":"object","required":["title","slug","body","status","publish"],"properties":{"title":{"type":"string","minLength":1,"maxLength":200,"description":"Human-readable title of the post.","example":"Museum opening night"},"slug":{"type":"string","maxLength":200,"description":"URL-safe unique identifier.","example":"museum-opening-night"},"body":{"type":"string","description":"Full article content (Markdown or plain text)."},"status":{"type":"string","description":"Publication status code.","enum":["DF","PB"],"x-enumDescriptions":{"DF":"Draft","PB":"Published"},"example":"PB"},"publish":{"type":"string","format":"date-time","description":"Scheduled or actual publish timestamp (ISO 8601)."}}},"PostListResponse":{"type":"object","required":["posts"],"properties":{"posts":{"type":"array","items":{"$ref":"#/components/schemas/Post"}}}},"Error":{"type":"object","properties":{"detail":{"type":"string","description":"Human-readable error message."}}}},"responses":{"NotFound":{"description":"Resource not found","content":{"text/plain":{"schema":{"type":"string"},"example":"Post not found"}}},"ServerError":{"description":"Internal server error","content":{"text/plain":{"schema":{"type":"string"},"example":"An error occurred"}}}}}}},"searchIndex":{"store":["section/Getting-started","tag/Introduction","tag/API-Overview","tag/Authentication","tag/Rate-Limits","tag/Usage-Policies","tag/Error-Handling","tag/Data-Model","tag/Versioning","tag/Use-Cases-and-Examples","tag/Posts","tag/Posts/operation/listPosts","tag/Posts/operation/getPost"],"index":{"version":"2.3.9","fields":["title","description"],"fieldVectors":[["title/0",[0,2.234,1,2.234]],["description/0",[2,1.616,3,1.003,4,1.247,5,0.821,6,0.68,7,1.616,8,1.616,9,1.616,10,0.821,11,1.616,12,1.616,13,1.003,14,1.616,15,1.247,16,1.616,17,1.616,18,1.616]],["title/1",[19,2.808]],["description/1",[10,1.48,20,2.247,21,1.808,22,1.808]],["title/2",[10,1.135,20,1.723]],["description/2",[15,2.016,23,2.614,24,2.614,25,2.614,26,2.614,27,2.016]],["title/3",[28,2.166]],["description/3",[28,2.384,29,2.384,30,3.09]],["title/4",[31,2.234,32,2.234]],["description/4",[29,2.247,33,2.913,34,2.913,35,2.913]],["title/5",[36,2.234,37,2.234]],["description/5",[22,2.191,38,2.755,39,2.755,40,2.755]],["title/6",[41,1.723,42,2.234]],["description/6",[27,2.016,41,2.016,43,2.614,44,2.614,45,2.016,46,2.614]],["title/7",[47,2.234,48,2.234]],["description/7",[49,2.913,50,2.913,51,2.913,52,2.913]],["title/8",[53,2.166]],["description/8",[10,1.48,53,2.247,54,2.913,55,2.913]],["title/9",[22,0.984,56,1.585,57,1.223,58,1.585]],["description/9",[59,2.913,60,2.913,61,2.913,62,2.913]],["title/10",[6,0.785]],["description/10",[5,0.594,6,0.664,13,0.726,21,0.726,45,0.902,57,2.871,63,1.17,64,1.17,65,1.17,66,1.17,67,1.17,68,1.17,69,1.17,70,1.17,71,1.17,72,1.173,73,0.902,74,0.726]],["title/11",[6,0.518,13,1.151,72,1.151]],["description/11",[3,1.716,4,1.138,5,0.75,6,0.868,21,1.409,75,1.475,76,1.475,77,1.475,78,1.475,79,1.475,80,1.475,81,1.475,82,1.475,83,1.475,84,1.475]],["title/12",[6,0.518,72,1.151,74,1.151]],["description/12",[3,1.763,5,1.443,6,0.794,73,1.54,74,1.24,85,1.997,86,1.997,87,1.997,88,1.997]]],"invertedIndex":[["",{"_index":57,"title":{"9":{}},"description":{"10":{}}}],["404",{"_index":86,"title":{},"description":{"12":{}}}],["accept",{"_index":39,"title":{},"description":{"5":{}}}],["api",{"_index":10,"title":{"2":{}},"description":{"0":{},"1":{},"8":{}}}],["array",{"_index":76,"title":{},"description":{"11":{}}}],["articl",{"_index":64,"title":{},"description":{"10":{}}}],["authent",{"_index":28,"title":{"3":{}},"description":{"3":{}}}],["base",{"_index":23,"title":{},"description":{"2":{}}}],["behavior",{"_index":35,"title":{},"description":{"4":{}}}],["blog",{"_index":21,"title":{},"description":{"1":{},"10":{},"11":{}}}],["blog/{id",{"_index":88,"title":{},"description":{"12":{}}}],["bodi",{"_index":67,"title":{},"description":{"10":{}}}],["case",{"_index":56,"title":{"9":{}},"description":{}}],["changelog",{"_index":55,"title":{},"description":{"8":{}}}],["code",{"_index":46,"title":{},"description":{"6":{}}}],["common",{"_index":59,"title":{},"description":{"9":{}}}],["configur",{"_index":80,"title":{},"description":{"11":{}}}],["content",{"_index":25,"title":{},"description":{"2":{}}}],["core",{"_index":49,"title":{},"description":{"7":{}}}],["current",{"_index":81,"title":{},"description":{"11":{}}}],["data",{"_index":47,"title":{"7":{}},"description":{}}],["databas",{"_index":75,"title":{},"description":{"11":{}}}],["date",{"_index":68,"title":{},"description":{"10":{}}}],["definit",{"_index":52,"title":{},"description":{"7":{}}}],["descript",{"_index":71,"title":{},"description":{"10":{}}}],["detail",{"_index":14,"title":{},"description":{"0":{}}}],["draft",{"_index":11,"title":{},"description":{"0":{}}}],["enabl",{"_index":30,"title":{},"description":{"3":{}}}],["endpoint",{"_index":2,"title":{},"description":{"0":{}}}],["entiti",{"_index":50,"title":{},"description":{"7":{}}}],["error",{"_index":41,"title":{"6":{}},"description":{"6":{}}}],["exampl",{"_index":58,"title":{"9":{}},"description":{}}],["exclud",{"_index":12,"title":{},"description":{"0":{}}}],["exist",{"_index":87,"title":{},"description":{"12":{}}}],["expos",{"_index":7,"title":{},"description":{"0":{}}}],["fair",{"_index":38,"title":{},"description":{"5":{}}}],["field",{"_index":51,"title":{},"description":{"7":{}}}],["format",{"_index":27,"title":{},"description":{"2":{},"6":{}}}],["get",{"_index":0,"title":{"0":{}},"description":{}}],["guidelin",{"_index":40,"title":{},"description":{"5":{}}}],["handl",{"_index":42,"title":{"6":{}},"description":{}}],["http",{"_index":44,"title":{},"description":{"6":{}}}],["id",{"_index":74,"title":{"12":{}},"description":{"10":{},"12":{}}}],["implement",{"_index":82,"title":{},"description":{"11":{}}}],["integr",{"_index":60,"title":{},"description":{"9":{}}}],["introduct",{"_index":19,"title":{"1":{}},"description":{}}],["json",{"_index":4,"title":{},"description":{"0":{},"11":{}}}],["key",{"_index":78,"title":{},"description":{"11":{}}}],["learn",{"_index":83,"title":{},"description":{"11":{}}}],["limit",{"_index":32,"title":{"4":{}},"description":{}}],["list",{"_index":13,"title":{"11":{}},"description":{"0":{},"10":{}}}],["method",{"_index":70,"title":{},"description":{"10":{}}}],["model",{"_index":48,"title":{"7":{}},"description":{}}],["note",{"_index":17,"title":{},"description":{"0":{}}}],["numer",{"_index":85,"title":{},"description":{"12":{}}}],["oper",{"_index":69,"title":{},"description":{"10":{}}}],["otherwis",{"_index":18,"title":{},"description":{"0":{}}}],["overview",{"_index":20,"title":{"2":{}},"description":{"1":{}}}],["pattern",{"_index":61,"title":{},"description":{"9":{}}}],["polici",{"_index":37,"title":{"5":{}},"description":{}}],["post",{"_index":6,"title":{"10":{},"11":{},"12":{}},"description":{"0":{},"10":{},"11":{},"12":{}}}],["product",{"_index":79,"title":{},"description":{"11":{}}}],["public",{"_index":9,"title":{},"description":{"0":{}}}],["publish",{"_index":5,"title":{},"description":{"0":{},"10":{},"11":{},"12":{}}}],["purpos",{"_index":84,"title":{},"description":{"11":{}}}],["quota",{"_index":33,"title":{},"description":{"4":{}}}],["rate",{"_index":31,"title":{"4":{}},"description":{}}],["repres",{"_index":63,"title":{},"description":{"10":{}}}],["request",{"_index":29,"title":{},"description":{"3":{},"4":{}}}],["respons",{"_index":15,"title":{},"description":{"0":{},"2":{}}}],["retriev",{"_index":72,"title":{"11":{},"12":{}},"description":{"10":{}}}],["return",{"_index":3,"title":{},"description":{"0":{},"11":{},"12":{}}}],["singl",{"_index":73,"title":{},"description":{"10":{},"12":{}}}],["slug",{"_index":66,"title":{},"description":{"10":{}}}],["standard",{"_index":43,"title":{},"description":{"6":{}}}],["start",{"_index":1,"title":{"0":{}},"description":{}}],["statu",{"_index":45,"title":{},"description":{"6":{},"10":{}}}],["strategi",{"_index":54,"title":{},"description":{"8":{}}}],["throttl",{"_index":34,"title":{},"description":{"4":{}}}],["through",{"_index":8,"title":{},"description":{"0":{}}}],["titl",{"_index":65,"title":{},"description":{"10":{}}}],["tutori",{"_index":62,"title":{},"description":{"9":{}}}],["type",{"_index":26,"title":{},"description":{"2":{}}}],["unless",{"_index":16,"title":{},"description":{"0":{}}}],["url",{"_index":24,"title":{},"description":{"2":{}}}],["us",{"_index":22,"title":{"9":{}},"description":{"1":{},"5":{}}}],["usag",{"_index":36,"title":{"5":{}},"description":{}}],["version",{"_index":53,"title":{"8":{}},"description":{"8":{}}}],["wrap",{"_index":77,"title":{},"description":{"11":{}}}]],"pipeline":[]}},"options":{"schemaExpansionLevel":2,"jsonSampleExpandLevel":2,"expandResponses":"200,201","expandSingleSchemaField":true,"sortRequiredPropsFirst":true,"generateCodeSamples":{"languages":[{"lang":"curl"},{"lang":"JavaScript"},{"lang":"Python"},{"lang":"PHP"},{"lang":"Java"},{"lang":"C#"}]},"defaultSampleLanguage":"curl","theme":{"colors":{"primary":{"main":"#2563eb"},"success":{"main":"#16a34a"},"warning":{"main":"#ea580c"},"error":{"main":"#dc2626"}},"sidebar":{"backgroundColor":"#fafafa","textColor":"#374151","activeTextColor":"#111827","width":"280px"},"rightPanel":{"backgroundColor":"#1e293b","textColor":"#f8fafc","width":"42%"},"typography":{"fontFamily":"Inter, system-ui, -apple-system, sans-serif","headings":{"fontFamily":"Inter, system-ui, -apple-system, sans-serif","fontWeight":"600"}},"fab":{"backgroundColor":"#2563eb","color":"#ffffff"}}}};
+
+      var container = document.getElementById('redoc');
+      Redoc.hydrate(__redoc_state, container);
+
+      </script>
+</body>
+
+</html>

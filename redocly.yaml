@@ -1,0 +1,43 @@
+# Redocly Realm — Reunite-style API reference (three-panel layout + Replay / Try it)
+# Docs: https://redocly.com/docs/realm/config
+
+navbar:
+  items:
+    - label: Getting started
+      page: index.md
+    - label: APIs
+      page: apis/openapi.yaml
+    - label: Apps
+      page: content/apps.md
+
+breadcrumbs:
+  hide: false
+
+openapi:
+  layout: three-panel
+  hideReplay: false
+  schemasExpansionLevel: 2
+  jsonSamplesExpandLevel: 2
+  sortRequiredPropsFirst: true
+  codeSamples:
+    languages:
+      - lang: curl
+        label: curl
+      - lang: JavaScript
+        label: Node
+      - lang: Python
+        label: Python
+      - lang: PHP
+        label: PHP
+      - lang: Java
+        label: Java
+      - lang: C#
+        label: C#
+
+apis:
+  blog:
+    root: apis/openapi.yaml
+    openapi:
+      downloadUrls:
+        - title: Download OpenAPI
+          url: http://127.0.0.1:8000/docs/openapi.yaml
