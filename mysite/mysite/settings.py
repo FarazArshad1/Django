@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "blog",
     "apidocs",
+    "taggit",
 ]
 
 MIDDLEWARE = [

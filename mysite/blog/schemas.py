@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class PostOut(BaseModel):
@@ -11,6 +11,11 @@ class PostOut(BaseModel):
     body: str
     status: str
     publish: datetime
+    tags: list[str]
+
+
+class PostDetailOut(PostOut):
+    similar_posts: list[PostOut]
 
 
 class PostListOut(BaseModel):
@@ -18,3 +23,7 @@ class PostListOut(BaseModel):
     total_pages: int
     current_page: int
     has_next: bool
+
+
+class PostListIn(BaseModel):
+    page: int = Field(default=1, ge=1)

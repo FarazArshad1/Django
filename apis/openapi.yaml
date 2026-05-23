@@ -138,16 +138,24 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Post"
+                $ref: "#/components/schemas/PostDetail"
               examples:
                 default:
-                  summary: Single post
+                  summary: Single post with similar posts
                   value:
                     title: First post
                     slug: first-post
                     body: Hello, world.
                     status: PB
                     publish: "2026-05-01T12:00:00Z"
+                    tags: [django, python]
+                    similar_posts:
+                      - title: Related post
+                        slug: related-post
+                        body: More on the same topic.
+                        status: PB
+                        publish: "2026-04-20T09:00:00Z"
+                        tags: [django]
         "404":
           $ref: "#/components/responses/NotFound"
         "500":
@@ -203,6 +211,23 @@ components:
           type: string
           format: date-time
           description: Scheduled or actual publish timestamp (ISO 8601).
+        tags:
+          type: array
+          items:
+            type: string
+          description: Tag names attached to the post.
+
+    PostDetail:
+      allOf:
+        - $ref: "#/components/schemas/Post"
+        - type: object
+          required: [similar_posts]
+          properties:
+            similar_posts:
+              type: array
+              description: Up to five published posts sharing at least one tag.
+              items:
+                $ref: "#/components/schemas/Post"
 
     PostListResponse:
       type: object

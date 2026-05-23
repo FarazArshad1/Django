@@ -90,6 +90,7 @@ class PostDetailViewTests(TestCase):
             publish=timezone.now(),
             author=self.user,
         )
+        self.post.tags.add("django", "python")
 
     def test_post_detail_valid(self):
         """Returns JSON for an existing published post."""
@@ -100,6 +101,38 @@ class PostDetailViewTests(TestCase):
         self.assertEqual(data["slug"], self.post.slug)
         self.assertEqual(data["body"], self.post.body)
         self.assertEqual(data["status"], Post.Status.PUBLISHED)
+        self.assertEqual(data["similar_posts"], [])
+
+    def test_post_detail_similar_posts(self):
+        """Returns published posts that share tags, excluding the current post."""
+        similar = Post.objects.create(
+            title="Similar Post",
+            slug="similar-post",
+            body="Similar body",
+            status=Post.Status.PUBLISHED,
+            author=self.user,
+        )
+        similar.tags.add("django", "web")
+        Post.objects.create(
+            title="Unrelated Post",
+            slug="unrelated-post",
+            body="Other body",
+            status=Post.Status.PUBLISHED,
+            author=self.user,
+        ).tags.add("rust")
+        Post.objects.create(
+            title="Draft Similar",
+            slug="draft-similar",
+            body="Draft body",
+            status=Post.Status.DRAFT,
+            author=self.user,
+        ).tags.add("django")
+
+        response = self.client.get(reverse("blog:post_detail", args=[self.post.id]))
+        self.assertEqual(response.status_code, 200)
+        similar_posts = response.json()["similar_posts"]
+        self.assertEqual(len(similar_posts), 1)
+        self.assertEqual(similar_posts[0]["title"], "Similar Post")
 
     def test_post_detail_draft_not_found(self):
         """Returns 404 for a draft post (published manager only)."""

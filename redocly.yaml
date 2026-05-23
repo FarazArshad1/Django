@@ -23,16 +23,9 @@ openapi:
     languages:
       - lang: curl
         label: curl
-      - lang: JavaScript
-        label: Node
       - lang: Python
         label: Python
-      - lang: PHP
-        label: PHP
-      - lang: Java
-        label: Java
-      - lang: C#
-        label: C#
+
 
 apis:
   blog:
