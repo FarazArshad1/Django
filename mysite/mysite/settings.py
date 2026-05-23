@@ -34,6 +34,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:4000",
 ]
 
+CORS_ALLOW_CREDENTIALS = True
+
 # Redocly Replay sends X-API-Key (OpenAPI ApiKeyAuth); default CORS headers omit it.
 CORS_ALLOW_HEADERS = (
     *default_headers,
@@ -51,6 +53,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "corsheaders",
+    "auth.apps.AuthConfig",
     "blog",
     "apidocs",
     "taggit",

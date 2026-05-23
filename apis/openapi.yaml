@@ -35,7 +35,214 @@ tags:
       | GET | Retrieve a list of posts |
       | GET | Retrieve a single post by ID |
 
+  - name: Authentication
+    description: |
+      Session-based user authentication. Register or log in to receive a `sessionid`
+      cookie, then send it on subsequent requests to identify yourself.
+
+      | Method | Endpoint | Description |
+      |--------|----------|-------------|
+      | POST | `/auth/register/` | Create account (auto-login) |
+      | POST | `/auth/login/` | Start a session |
+      | POST | `/auth/logout/` | End the session |
+      | GET | `/auth/me/` | Get the current user |
+
 paths:
+  /auth/register/:
+    post:
+      operationId: registerUser
+      tags: [Authentication]
+      summary: Register a new user
+      description: |
+        Creates a new user account and immediately starts a session (auto-login).
+        The `sessionid` cookie is set on the response.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+            example:
+              username: alice
+              password: "Str0ngP@ss!"
+              password_confirm: "Str0ngP@ss!"
+      responses:
+        "201":
+          description: User created and session started.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserOut"
+        "400":
+          description: Validation error (duplicate username, weak password, mismatch, missing fields).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrors"
+              examples:
+                duplicate:
+                  summary: Username already taken
+                  value:
+                    errors:
+                      username: A User with this username already exits
+                weak:
+                  summary: Password too short
+                  value:
+                    errors:
+                      password:
+                        - This password is too short. It must contain at least 8 characters.
+                mismatch:
+                  summary: Passwords do not match
+                  value:
+                    errors:
+                      password:
+                        - Passwords do not match.
+      x-codeSamples:
+        - lang: curl
+          source: |
+            curl -X POST "http://127.0.0.1:8000/auth/register/" \
+              -H "Content-Type: application/json" \
+              -d '{"username":"alice","password":"Str0ngP@ss!","password_confirm":"Str0ngP@ss!"}'
+        - lang: JavaScript
+          source: |
+            const res = await fetch("http://127.0.0.1:8000/auth/register/", {
+              method: "POST",
+              credentials: "include",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                username: "alice",
+                password: "Str0ngP@ss!",
+                password_confirm: "Str0ngP@ss!",
+              }),
+            });
+        - lang: Python
+          source: |
+            import requests
+
+            resp = requests.post(
+                "http://127.0.0.1:8000/auth/register/",
+                json={
+                    "username": "alice",
+                    "password": "Str0ngP@ss!",
+                    "password_confirm": "Str0ngP@ss!",
+                },
+            )
+
+  /auth/login/:
+    post:
+      operationId: loginUser
+      tags: [Authentication]
+      summary: Log in
+      description: |
+        Authenticates with username and password. On success, a `sessionid` cookie
+        is set and the user summary is returned.
+
+        The same error message is returned whether the username is wrong or the
+        password is wrong (no user enumeration).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+            example:
+              username: alice
+              password: "Str0ngP@ss!"
+      responses:
+        "200":
+          description: Login successful.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserOut"
+        "401":
+          description: Invalid credentials.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                detail: Invalid username or password.
+      x-codeSamples:
+        - lang: curl
+          source: |
+            curl -X POST "http://127.0.0.1:8000/auth/login/" \
+              -H "Content-Type: application/json" \
+              -c cookies.txt \
+              -d '{"username":"alice","password":"Str0ngP@ss!"}'
+        - lang: JavaScript
+          source: |
+            const res = await fetch("http://127.0.0.1:8000/auth/login/", {
+              method: "POST",
+              credentials: "include",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username: "alice", password: "Str0ngP@ss!" }),
+            });
+
+  /auth/logout/:
+    post:
+      operationId: logoutUser
+      tags: [Authentication]
+      summary: Log out
+      description: |
+        Ends the current session and clears the `sessionid` cookie.
+        Idempotent — calling logout when not logged in still returns **204**.
+      security:
+        - cookieAuth: []
+      responses:
+        "204":
+          description: Logged out (no body).
+      x-codeSamples:
+        - lang: curl
+          source: |
+            curl -X POST "http://127.0.0.1:8000/auth/logout/" \
+              -b cookies.txt
+        - lang: JavaScript
+          source: |
+            await fetch("http://127.0.0.1:8000/auth/logout/", {
+              method: "POST",
+              credentials: "include",
+            });
+
+  /auth/me/:
+    get:
+      operationId: getCurrentUser
+      tags: [Authentication]
+      summary: Get the current user
+      description: |
+        Returns the authenticated user's profile. Requires an active session.
+        Returns **401** if not logged in.
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          description: Authenticated user profile.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserOut"
+        "401":
+          description: Not authenticated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                detail: Authentication required.
+      x-codeSamples:
+        - lang: curl
+          source: |
+            curl -X GET "http://127.0.0.1:8000/auth/me/" \
+              -b cookies.txt
+        - lang: JavaScript
+          source: |
+            const res = await fetch("http://127.0.0.1:8000/auth/me/", {
+              credentials: "include",
+            });
+            const user = await res.json();
+
   /blog/:
     get:
       operationId: listPosts
@@ -169,6 +376,13 @@ paths:
 
 components:
   securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+      description: |
+        Django session cookie. Automatically set by the server after successful
+        registration or login. Send `credentials: "include"` from browser clients.
     ApiKeyAuth:
       type: apiKey
       in: header
@@ -176,6 +390,71 @@ components:
       description: API key passed in the `X-API-Key` header.
 
   schemas:
+    UserOut:
+      type: object
+      required: [id, username, is_authenticated]
+      properties:
+        id:
+          type: integer
+          description: User primary key.
+          example: 1
+        username:
+          type: string
+          description: Unique username.
+          example: alice
+        is_authenticated:
+          type: boolean
+          description: Always `true` in success payloads.
+          example: true
+
+    RegisterRequest:
+      type: object
+      required: [username, password, password_confirm]
+      properties:
+        username:
+          type: string
+          minLength: 1
+          description: Unique username (Django username rules apply).
+          example: alice
+        password:
+          type: string
+          minLength: 1
+          description: Must pass Django password validators (min 8 chars by default).
+          example: "Str0ngP@ss!"
+        password_confirm:
+          type: string
+          minLength: 1
+          description: Must match `password`.
+          example: "Str0ngP@ss!"
+
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          minLength: 1
+          example: alice
+        password:
+          type: string
+          minLength: 1
+          example: "Str0ngP@ss!"
+
+    ValidationErrors:
+      type: object
+      description: Field-level validation errors.
+      properties:
+        errors:
+          type: object
+          additionalProperties:
+            oneOf:
+              - type: string
+              - type: array
+                items:
+                  type: string
+          example:
+            username: A User with this username already exits
+
     Post:
       type: object
       required:
