@@ -9,6 +9,7 @@ dependencies = [
     "django-cors-headers>=4.9.0",
     "django-taggit>=6.1.0",
     "pydantic>=2.13.4",
+    "redis>=7.4.0",
 ]
 
 [dependency-groups]
